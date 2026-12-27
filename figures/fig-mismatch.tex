@@ -1,0 +1,17 @@
+% Original figure. Values: Albers et al, NEJM 2018 (one patient, and the DEFUSE 3 imaging criteria).
+\begin{tikzpicture}[font=\sffamily\footnotesize,x=.82mm,y=1mm]
+  \draw[bookgray,line width=.5pt] (0,0) -- (143,0);
+  \foreach \x in {0,20,...,140} \draw[bookgray,line width=.5pt] (\x,0) -- ++(0,-1.4) node[below,font=\sffamily\scriptsize] {\x};
+  \node[font=\sffamily\scriptsize,bookgray] at (71,-8) {volume (mL)};
+  \fill[bookamber!35] (0,16) rectangle (128,24); \draw[bookamber,line width=.7pt] (0,16) rectangle (128,24);
+  \node[anchor=west] at (3,20) {Hypoperfused tissue (Tmax $>$6 s): \textbf{128 mL}};
+  \fill[bookred!35] (0,4) rectangle (23,12); \draw[bookred,line width=.7pt] (0,4) rectangle (23,12);
+  \node[anchor=west] at (131,20) {}; \node at (11.5,8) {\textbf{23 mL}};
+  \node[anchor=south west,font=\sffamily\scriptsize,bookred,inner sep=1pt] at (0,12.2) {Estimated core (relative flow $<$30\%)};
+  \draw[bookblue,{Stealth[length=2mm]}-{Stealth[length=2mm]},line width=.8pt] (23,8) -- (128,8);
+  \node[fill=white,text=bookblue,inner sep=2pt] at (76,8) {mismatch \textbf{105 mL}};
+  \draw[bookgray!70,dashed,line width=.5pt] (128,4) -- (128,16);
+  \node[anchor=north] at (71,-14) {\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lcc@{}}\toprule
+    \textbf{DEFUSE 3 criterion} & \textbf{Required} & \textbf{This patient}\\\midrule
+    Core volume & below 70 mL & 23 mL\\ Ratio of hypoperfused tissue to core & at least 1.8 & 5.6\\ Difference between the two volumes & at least 15 mL & 105 mL\\\bottomrule\end{tabular}};
+\end{tikzpicture}

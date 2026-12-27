@@ -1,0 +1,6 @@
+_working/
+build*/
+*.pdf
+!AI-in-Neurology.pdf
+docs/*.xlsx
+*.docx

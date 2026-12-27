@@ -1,0 +1,25 @@
+% Original TikZ figure. Panel A: nested sets. Panel B: from data to decision.
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+  set/.style={rounded corners=2.5mm,line width=.7pt,anchor=north},
+  sub/.style={font=\sffamily\scriptsize,text=bookgray},
+  stage/.style={draw=bookblue,line width=.7pt,rounded corners=1.2mm,fill=bookblue!6,
+               minimum width=20mm,minimum height=11mm,align=center,inner sep=1.5pt},
+  ar/.style={-{Stealth[length=2.2mm]},line width=.8pt,bookgray}]
+  \node[font=\sffamily\bfseries] at (-5.9,.35) {A};
+  \node[set,draw=bookblue,fill=bookblue!7,minimum width=112mm,minimum height=49mm] (ai) at (0,0) {};
+  \node[set,draw=bookteal,fill=bookteal!9,minimum width=98mm,minimum height=36.5mm] (ml) at (0,-1.02) {};
+  \node[set,draw=bookamber,fill=bookamber!11,minimum width=84mm,minimum height=24mm] (dl) at (0,-2.04) {};
+  \node[set,draw=bookred,fill=bookred!8,minimum width=70mm,minimum height=11.5mm] (lm) at (0,-3.06) {};
+  \node at (0,-.33) {\textbf{Artificial intelligence}}; \node[sub] at (0,-.72) {also rules written by experts};
+  \node at (0,-1.35) {\textbf{Machine learning}}; \node[sub] at (0,-1.74) {rules derived from examples};
+  \node at (0,-2.37) {\textbf{Deep learning}}; \node[sub] at (0,-2.76) {neural networks with many layers};
+  \node at (0,-3.42) {\textbf{Language models}}; \node[sub] at (0,-3.81) {trained on text};
+  \node[font=\sffamily\bfseries] at (-5.9,-5.45) {B};
+  \node[stage] (a) at (-4.75,-6.4) {Patient\\data};
+  \node[stage] (b) at (-2.375,-6.4) {Training};
+  \node[stage,draw=bookteal,fill=bookteal!9] (c) at (0,-6.4) {Internal\\testing};
+  \node[stage,draw=bookamber,fill=bookamber!11] (d) at (2.375,-6.4) {External\\validation};
+  \node[stage] (e) at (4.75,-6.4) {Clinical\\decision};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[ar] (\x) -- (\y);
+  \node[sub] at (0,-7.2) {same hospital}; \node[sub] at (2.375,-7.2) {other hospitals};
+\end{tikzpicture}

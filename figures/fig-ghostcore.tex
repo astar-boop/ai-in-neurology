@@ -1,0 +1,23 @@
+% Original figure. Values: Martins et al 2018 (123 patients) and Ballout et al 2023 (8 studies).
+\begin{tikzpicture}[font=\sffamily\footnotesize,x=1mm,y=1mm]
+  \node[font=\sffamily\bfseries] at (0,62) {A};
+  \node[font=\sffamily\scriptsize,bookgray,align=center] at (39,61) {core estimated\\at admission}; \node[font=\sffamily\scriptsize,bookgray,align=center] at (112,61) {infarct\\at follow-up};
+  \foreach \y/\r/\t/\c/\n in {44/3.6/150/bookteal/{\textbf{Ghost core}\\20 patients (16\%)},22/7/255/bookred/{\textbf{Other patients}\\103 patients (84\%)}}{
+    \node[anchor=west,align=left] at (0,\y) {\n};
+    \filldraw[draw=bookgray,fill=bookgray!25,line width=.6pt] (39,\y) circle (7.5);
+    \draw[bookgray,line width=.8pt,-{Stealth[length=2.2mm]}] (49,\y) -- (102,\y);
+    \node[fill=white,draw=\c,rounded corners=1mm,line width=.7pt,inner sep=2.5pt,align=center,font=\sffamily\scriptsize] at (75,\y) {recanalization\\median \textbf{\t~min}};
+    \draw[bookgray,dashed,line width=.5pt] (112,\y) circle (7.5);
+    \filldraw[draw=\c,fill=\c!35,line width=.7pt] (112,\y) circle (\r);}
+  \node[font=\sffamily\scriptsize,bookgray] at (75,33) {infarct more than 10 mL smaller than the estimate};
+  \node[font=\sffamily\scriptsize,bookgray] at (75,11) {infarct not smaller by more than 10 mL};
+  \node[font=\sffamily\bfseries] at (0,2) {B};
+  \begin{scope}[shift={(10,-12)},x=1.55mm]
+    \draw[bookgray,line width=.5pt] (0,0) -- (70,0);
+    \foreach \x in {0,10,...,70} \draw[bookgray,line width=.5pt] (\x,0) -- ++(0,-1.4) node[below,font=\sffamily\scriptsize] {\x};
+    \draw[bookamber,line width=3.2pt] (6,4.5) -- (58.4,4.5); \fill[bookteal] (16,4.5) circle (1.5mm);
+    \node[above,font=\sffamily\scriptsize,bookteal] at (16,6) {Martins et al, 16\%};
+    \node[above,font=\sffamily\scriptsize,bookamber!80!black] at (44,6) {8 studies: 6\% to 58.4\%};
+    \node[font=\sffamily\scriptsize,bookgray] at (35,-8) {patients in whom the core was overestimated (\%)};
+  \end{scope}
+\end{tikzpicture}

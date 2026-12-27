@@ -1,0 +1,20 @@
+% Original figure of the book. Values: Schwedt 2015, Tu 2020, Sebastianelli 2025, Urhan 2026.
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+\begin{axis}[width=\linewidth,height=88mm,xmin=0,xmax=3,ymin=50,ymax=100,ytick={50,60,...,100},ylabel={Reported accuracy (\%)},axis lines*=left,clip=false,
+  xtick={.5,1.5,2.5},xtick style={draw=none},xticklabel style={align=center,text width=36mm},
+  xticklabels={{Internal validation on the development data (cross-validation or random splits)},{Independent test,\\same center},{Harder clinical comparison (another center or another headache)}}]
+  \fill[bookgray!9] (axis cs:0,50) rectangle (axis cs:1,100); \fill[bookgray!9] (axis cs:2,50) rectangle (axis cs:3,100);
+  \addplot[bookblue,line width=1pt,mark=*,mark size=2.4pt] coordinates {(.52,91.4) (1.5,84.2) (2.5,73.1)};
+  \addplot[only marks,mark=square*,mark size=2.4pt,bookred] coordinates {(.2,84.2) (.2,68.0)};
+  \addplot[only marks,mark=triangle*,mark size=3pt,bookteal] coordinates {(.68,72.8)};
+  \addplot[only marks,mark=diamond*,mark size=3pt,bookgray] coordinates {(2.25,61.4)};
+  \begin{scope}[every node/.style={align=left,anchor=west,inner sep=2pt}]
+  \node[anchor=south] at (axis cs:.52,92.4) {\textbf{91.4\%}\, 70 patients, 46 controls};
+  \node[anchor=south west] at (axis cs:1.5,84.6) {\textbf{84.2\%}\, 19 patients, 19 controls, new cohort};
+  \node[anchor=north west] at (axis cs:2.05,72) {\textbf{73.1\%}\, 18 with migraine at another\\center, 28 with other chronic pain};
+  \node at (axis cs:.23,84.2) {\textbf{84.2\%}\\chronic (15 cases)\\vs episodic}; \node at (axis cs:.23,68) {\textbf{68.0\%}\\migraine\\vs controls};
+  \node at (axis cs:.71,72.8) {\textbf{72.8\%}\\migraine\\vs controls}; \node at (axis cs:2.28,61.4) {\textbf{61.4\%}*\\migraine vs\\tension-type headache};
+  \end{scope}
+  \node[anchor=south west,align=left,fill=white,draw=bookgray!40,inner sep=3pt] at (axis cs:1.05,51) {\textcolor{bookblue}{\ding{108}} Tu 2020, functional MRI\\\textcolor{bookred}{\ding{110}} Schwedt 2015, structural MRI\\\textcolor{bookteal}{\ding{115}} Sebastianelli 2025, somatosensory\\\phantom{\ding{115}} evoked potentials\\\textcolor{bookgray}{\ding{117}} Urhan 2026, MRI volumetry\\\phantom{\ding{117}} (*abstract only)};
+\end{axis}
+\end{tikzpicture}

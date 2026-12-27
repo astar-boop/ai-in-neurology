@@ -1,0 +1,116 @@
+\chapter{What is artificial intelligence?}
+\label{ch:overview}
+
+\section{Written rules and learned rules}
+
+A physician can tell a colleague how to choose an antibiotic. If the organism is this one and the patient has that allergy, the choice of drug follows. Explaining how one recognizes a diseased retina at a glance is much harder, and the history of artificial intelligence (AI) in medicine runs through the difference between these two tasks.
+
+The term dates from 1955, when McCarthy \etal{} asked for funding for a summer workshop at Dartmouth. They started from the conjecture that every aspect of intelligence could be described precisely enough for a machine to simulate it~\cite{mccarthy2006proposal}. The first medical programs took the same path: experts wrote the rules and the computer applied them. One of them, MYCIN, chose antibiotic therapy. In ten cases of meningitis, eight experts rated 65\% of its choices as acceptable, against 42.5–62.5\% for five specialists~\cite{yu1979antimicrobial}.
+
+Rules like these are hard to write for a retina. Gulshan \etal{} showed a neural network 128,175 fundus photographs that ophthalmologists had already graded, without telling it which signs to look for. On two sets of images it had never seen, the network picked out referable diabetic retinopathy with an area under the receiver operating characteristic (ROC) curve of 0.991 (\CI{} 0.988–0.993) and 0.990 (0.986–0.995)~\cite{gulshan2016development}. The area under the curve (AUC) is 0.5 for a model that guesses at random and 1 for one that always separates the sick from the healthy.
+
+\section{A family of methods}
+
+The terms used in this book refer to sets nested inside one another (\cref{fig:nested}). AI is the broadest, and it still includes programs built on written rules, such as MYCIN. In machine learning, the rules come from examples. Deep learning is machine learning with neural networks that have many layers, from tens to hundreds~\cite{choi2020introduction}. Large language models are deep learning networks trained on text~\cite{thirunavukarasu2023large}.
+
+\figsource{\original}
+\begin{bookfigure}{nested}{What the terms mean and how a model is tested. (A)~AI, machine learning, deep learning, and language models, each contained in the one before. (B)~From patient data to clinical decision. Testing within the same hospital comes before external validation on patients from other hospitals.}
+  \resizebox{.92\linewidth}{!}{\input{figures/fig-nested}}
+\end{bookfigure}
+
+\section{How a model learns}
+
+A model is a formula whose parameters can be adjusted. It takes in what is known about a patient, such as age, blood pressure, and stroke scale score, and gives back an answer. During training it compares that answer with the correct one and changes its parameters to make the error smaller, one example after another.
+
+Models learn in three main ways, and a fourth mixes the first two~\cite{choi2020introduction}. In supervised learning every example comes with its answer, as the photographs graded by the ophthalmologists did. In unsupervised learning there is no answer, and the model looks for groups in the data by itself; it might, for instance, find patients with similar symptoms among people who all share a diagnosis. In reinforcement learning the model works by trial and error and is rewarded when it gets closer to its goal, an approach that has had few applications in medicine so far~\cite{choi2020introduction}. Nearly all the studies in this book use supervised learning. A supervised model also learns the mistakes of the people who supplied the answers.
+
+A student who memorizes last year's exam questions may answer those well and still do badly on the exam. When this happens to a model it is called overfitting, and an accuracy of 99\% on the training data that drops to 80\% on new data gives it away~\cite{choi2020introduction}. To catch it, researchers split the data into three parts. One trains the model, one is used to tune it, and the last, the test set, stays untouched until the end~\cite{choi2020introduction}. When there are few patients, cross-validation is a common alternative: each part of the data takes a turn at testing a model trained on the rest.
+
+\section{What a model is asked to do}
+
+The first thing that distinguishes one model from another is the kind of answer it gives. Classification assigns a category, such as hemorrhage present or absent. Regression estimates a number, such as the volume of an infarct. Segmentation decides point by point what belongs to a lesion and traces its outline. Prediction estimates how likely a future event is, for example another epileptic seizure. Clustering looks for subgroups that nobody defined beforehand, and generative models produce something new, such as a draft report.
+
+The task also decides how error is measured. A classifier is judged on sensitivity and specificity, a segmentation on how well its outline matches the one an expert drew. Two studies of the same disease may therefore report figures that cannot be compared.
+
+\section{Models for tabular data}
+
+Much clinical data fits in a table, with one row per patient and one column per variable. Logistic regression is the simplest model for it. Each variable gets a weight, and the weighted sum is turned into a probability between 0 and 1~\cite{choi2020introduction}. Physicians can read those weights and see how much each variable counts.
+
+A decision tree asks one question after another, much like an emergency department algorithm. Is the blood pressure above a certain threshold? Is the patient over 80? A single tree can change a great deal when only a few data points change. A random forest grows many trees, each on some of the variables, and lets them vote~\cite{choi2020introduction,breiman2001random}. Gradient boosting builds its trees in sequence, so that each one corrects the errors of those before it; XGBoost is the version cited most often in this book~\cite{chen2016xgboost}. A support vector machine separates two groups with the boundary that leaves the most room on either side~\cite{cortes1995support}. It turns up often in studies with few patients and many measurements, such as those extracted from an MRI scan.
+
+More complex does not have to mean better. Christodoulou \etal{} gathered 71 studies that compared logistic regression with machine learning for clinical outcomes. In the 145 comparisons at low risk of bias, the difference in AUC, measured on a transformed (logit) scale, was zero (0.00; \CI{} −0.18 to 0.18). Machine learning did better in the 137 comparisons at high risk of bias~\cite{christodoulou2019systematic}. Its advantage showed up where the comparison was least trustworthy.
+
+\section{Neural networks for images, signals, and text}
+
+A table is not enough for an image, because the position of each point relative to its neighbors matters. Neural networks work directly on the raw data. They consist of computing units arranged in layers, each of which reworks what it receives from the layer before, and training adjusts their parameters in response to their errors~\cite{lecun2015deep}.
+
+What sets one network apart from another is how the layers are connected (\cref{fig:sixmodels}). A convolutional network slides small filters across the image. In the first layers they respond to lines and edges, and in later layers to increasingly complex shapes~\cite{choi2020introduction}. This is the usual model in radiology. The U-Net is a variant designed for segmentation. It first shrinks the image to capture its content, then brings it back to full size and labels each point with the structure it belongs to~\cite{ronneberger2015u}.
+
+A recurrent network reads data in order and keeps a trace of what it has read, which suits it to sequences such as speech~\cite{lecun2015deep} or an electroencephalogram. A transformer relates every element of a sequence directly to all the others and learns how much weight to give each one, so it handles long-range links better~\cite{lin2022survey}. Take the sentence \enquote{The headache, which the patient had had for years and treated without seeing a doctor, has worsened.} A transformer can connect \enquote{worsened} to \enquote{headache} even though the two words are far apart. Large language models are built on this architecture.
+
+\figsource{\original}
+\begin{bookfigure}{sixmodels}{Six types of model. (A)~Logistic regression turns a sum of variables into a probability. (B)~A random forest puts many decision trees to a vote. (C)~A support vector machine looks for the widest margin between two groups. (D)~A convolutional network scans the image with small filters. (E)~A recurrent network reads a signal one step at a time. (F)~A transformer weighs the links among all the elements of a sequence.}
+  \resizebox{\linewidth}{!}{\input{figures/fig-sixmodels}}
+\end{bookfigure}
+
+\section{The brain as a model}
+
+Neural networks owe more than their name to the brain. The first rules for training them were inspired by it, and the layers and filters of convolutional networks draw heavily on Hubel and Wiesel's studies of the visual cortex of the cat~\cite{yang2020artificial,zador2023catalyzing}. Each neuron there responds to a small part of the visual field and to a simple shape, such as a slanted edge. The areas that follow combine these signals into more complex shapes.
+
+The exchange runs the other way too, and neural networks are now a tool for studying the brain~\cite{macpherson2021natural}. Convolutional networks trained to recognize objects predict activity in the higher visual areas of the monkey better than classical models do. Their intermediate layers match area V4 best, and their final layers the inferior temporal cortex~\cite{yang2020artificial}. For language, Goldstein \etal{} recorded cortical activity through intracranial electrodes in 9 patients with epilepsy as they listened to a thirty-minute story. The deeper layers of a language model corresponded to later activity, especially in Broca's area~\cite{goldstein2025temporal}. Caucheteux and King studied 102 people with functional MRI and magnetoencephalography and found that the resemblance depends mostly on how well the model predicts words from their context~\cite{caucheteux2022brains}.
+
+The resemblance has limits. A network corrects its parameters by propagating the error backward from the last layer to the first. In that form the procedure is considered implausible for the brain, since each connection would need to know the weights of distant ones~\cite{yang2020artificial,schmidgall2024brain}. Whether brain circuits do something close to it is still debated~\cite{schmidgall2024brain,whittington2019theories}. A network trained on new data can also lose what it learned earlier, which is known as catastrophic forgetting~\cite{schmidgall2024brain}. Physicians should draw one practical conclusion: a model that resembles the brain may still fail on a patient.
+
+\section{Language models and foundation models}
+
+A language model learns to predict how a text goes on. After doing this over enormous amounts of text, it can summarize, translate, and answer open questions, including in tasks it was never prepared for~\cite{thirunavukarasu2023large}. ChatGPT began this way and then received further training to make it suitable for conversation~\cite{thirunavukarasu2023large}. The most plausible text may still be false, and statements that are false or unfounded are called hallucinations~\cite{farquhar2024detecting}. Farquhar \etal{} describe a recognizable type, confabulations, which read fluently but are arbitrary, so that asking the same question again may bring a different answer~\cite{farquhar2024detecting}. Neurologists know the word from the false memories of patients with amnesia. A language model has no memory to lose; it has simply completed a text.
+
+Language models belong to a larger group known as foundation models. These are trained once on highly varied data, most of it unlabeled, and then adapted to different tasks with only a few examples. Moor \etal{} envisage a medical version that could read images, health records, laboratory results, and genetic data together~\cite{moor2023foundation}. This is still a proposal, and the authors themselves expect it to strain current ways of regulating and validating such tools~\cite{moor2023foundation}.
+
+\section{Which model for which data}
+
+\Cref{tab:models} lists the models described so far and shows where the book returns to them. The choice also depends on how much it matters to understand the answer. In a regression the weight of each variable can be read. A deep network has millions of parameters, and it is unclear which features produced the result, a difficulty often called the \enquote{black box} problem~\cite{choi2020introduction}. Heat maps, which color the areas of the image that counted most, help only in part. They show where the network looked but not what it made of what it saw~\cite{choi2020introduction,rudin2019stop}. For high-stakes decisions, Rudin argues for models that can be understood from the start wherever possible, and disputes the idea that they must be less accurate~\cite{rudin2019stop}.
+
+\begin{booktable}{models}{Types of model, the data they suit, and examples taken up in the chapters of this book. SPECT, single-photon emission computed tomography.}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{27mm}LLL@{}}
+    \toprule
+    \textbf{Model} & \textbf{How it reaches the answer} & \textbf{Typical data} & \textbf{An example in this book}\\
+    \midrule
+    Logistic regression & Weighted sum of the variables, turned into a probability & Clinical tables & Outcome of epilepsy surgery\\\addlinespace
+    Random forest & Vote of many decision trees & Clinical tables, questionnaires & Diagnosis after a loss of consciousness\\\addlinespace
+    Gradient boosting (XGBoost, LightGBM) & Trees in sequence, each correcting the previous ones & Clinical and genetic tables & Hereditary transthyretin amyloidosis\\\addlinespace
+    Support vector machine & Widest margin between two groups & Measurements derived from images or signals & Parkinson's disease and atypical parkinsonism\\\addlinespace
+    Unsupervised clustering & Groups of similar patients, without labels & Symptoms, repeated measurements & Subgroups of people with headache\\\addlinespace
+    Convolutional network & Filters that slide over the image & CT, MRI, SPECT, video & SPECT in parkinsonian syndromes\\\addlinespace
+    U-Net & Convolutional network that classifies each point & CT, MRI & Volume of intracerebral hemorrhage\\\addlinespace
+    Recurrent network & Reading in order, with memory of the previous steps & Signals, time series & Brain–computer interface in amyotrophic lateral sclerosis\\\addlinespace
+    Transformer & Weighted links among all the elements & Text, data of different types & Differential diagnosis of dementia\\\addlinespace
+    Language model & Prediction of how a text continues & Medical records, reports, questions & Draft of the electromyography report\\
+    \bottomrule
+  \end{tabularx}
+\end{booktable}
+
+\section{What the model has really learned}
+
+A model will use any clue that helps it answer, even one unrelated to the disease. Zech \etal{} trained a network to recognize pneumonia on chest radiographs from two hospitals. The AUC was 0.931 (\CI{} 0.927–0.936) in patients from those hospitals and 0.815 (0.745–0.885) in a third one~\cite{zech2018variable}. Pneumonia was far more common in one of the original hospitals than in the other, 34.2\% against 1.2\%, and a network could tell which of the two a radiograph came from more than 99.9\% of the time. Knowing where the image was taken was enough, on its own, to reach an AUC of 0.861~\cite{zech2018variable}.
+
+For this reason a model is tested first on patients held back from training and then on patients from other hospitals, a step called external validation. Software already in wide use may not have passed it. Wong \etal{} examined a sepsis prediction model in use at hundreds of US hospitals, testing it on 38,455 hospitalizations. The AUC was 0.63 (\CI{} 0.62–0.64). The model raised alerts in 18\% of hospitalizations and missed 1,709 of the 2,552 cases of sepsis, or 67\%~\cite{wong2021external}.
+
+It also matters what question the model was given. Obermeyer \etal{} studied an algorithm used in the United States to select patients for closer follow-up. At the same score, Black patients were sicker than White patients. The algorithm had been predicting health care costs instead of illness, and less money was spent on Black patients because they had less access to care. Correcting the disparity would have raised the share of Black patients among those receiving extra help from 17.7\% to 46.5\%~\cite{obermeyer2019dissecting}.
+
+\section{The same test, two clinics}
+
+Even a model that works will give different results depending on who is tested. Imagine software with 90\% sensitivity and specificity, used on 1,000 people. In a specialist clinic where 100 of them are ill, it flags 90 ill and 90 healthy people, so one alert in two is correct. In a screening program where only 10 are ill, it flags 9 ill and 99 healthy people, and one alert in twelve is correct. The software has not changed, but the disease has become less frequent. The share of alerts that are correct is the positive predictive value, and it comes back in almost every chapter.
+
+When a model reports a probability, that probability also has to be right. Among patients given a risk of 10\%, about 10 in 100 should go on to have the event. This property is called calibration, and a high AUC does not guarantee it~\cite{vancalster2019calibration}. Two cardiovascular risk models, tested on two million people in the United Kingdom, had nearly the same AUC, 0.771 and 0.776. The second overestimated risk. With the same threshold of 20\%, it would have marked 206 of every 1,000 men aged 35 to 74 for treatment, compared with 110 for the first~\cite{vancalster2019calibration}.
+
+\section{The physician with the model}
+
+What happens when a physician actually uses the tool? Answering that takes a randomized comparison. Goh \etal{} gave 50 physicians clinical cases to work through, with or without a language model. The median score for diagnostic reasoning was 76\% with the model and 74\% without it, a difference of 2 percentage points (\CI{} −4 to 8). The model on its own scored 16 points (2–30) higher than the physicians who did not use it~\cite{goh2024large}. These were written cases that other physicians had already summarized. Nobody had to take a history or examine a patient.
+
+The Swedish MASAI trial brought the question to breast cancer screening, in 105,934 women. In one group AI decided whether one or two radiologists should read each mammogram, and marked suspicious areas. In the other, two radiologists always read it, without AI. Cancers that surfaced between one screening round and the next numbered 1.55 per 1,000 women with AI and 1.76 without, a ratio of 0.88 (\CI{} 0.65–1.18) that met the margin for noninferiority. Sensitivity was 80.5\% against 73.8\%, and specificity was 98.5\% in both groups~\cite{gommers2026interval}. The result applies to radiologists and software working together in an organized screening program.
+
+A person remains responsible for the decision. The European AI regulation requires that high-risk systems be overseen by people who are aware of the tendency to rely too heavily on what the machine suggests~\cite{eu2024aiact}. For AI built into products already covered by European law, as many medical devices are, these obligations will apply from August~2, 2028.
+
+So before using an AI tool, it is worth asking which patients it learned from, where it has been tested, how common the disease is among the people it will be used on, and what it changes for those who use it. The rest of this book puts these questions to neurology.

@@ -1,0 +1,134 @@
+% ---------- language, fonts, page ----------
+\usepackage[american]{babel}
+\usepackage[autostyle]{csquotes}
+\usepackage{fontspec}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Semibold,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-RegularIt,BoldFont=*-Semibold,BoldItalicFont=*-SemiboldIt,Scale=.96]
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{bookblue}{HTML}{1F4E79}
+\definecolor{bookteal}{HTML}{1B7F79}
+\definecolor{bookamber}{HTML}{C77C11}
+\definecolor{bookred}{HTML}{B23A48}
+\definecolor{bookgray}{HTML}{5F6B76}
+
+% ---------- headings and running heads ----------
+\setkomafont{disposition}{\sffamily\bfseries}
+\addtokomafont{chapter}{\color{bookblue}\LARGE}
+\addtokomafont{section}{\color{bookblue}\large}
+\addtokomafont{subsection}{\normalsize}
+\RedeclareSectionCommand[beforeskip=0pt,afterskip=1.6\baselineskip]{chapter}
+\RedeclareSectionCommand[beforeskip=1.5\baselineskip plus .3\baselineskip,afterskip=.45\baselineskip]{section}
+\setcounter{secnumdepth}{0}      % chapters numbered, sections not
+\setcounter{tocdepth}{1}
+\usepackage[automark,headsepline=.3pt]{scrlayer-scrpage}
+\clearpairofpagestyles
+\ohead{\headmark}\ofoot*{\pagemark}
+\setkomafont{pagehead}{\sffamily\footnotesize\color{bookgray}}
+\setkomafont{pagenumber}{\sffamily\footnotesize\color{bookgray}}
+
+% ---------- figures and tables ----------
+\usepackage{graphicx}\graphicspath{{figures/}}
+\usepackage{booktabs,tabularx,array,longtable,xltabular}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage[font=small,labelfont={sf,bf,color=bookblue},labelsep=quad,
+            justification=raggedright,singlelinecheck=false]{caption}
+\usepackage{pifont}
+\usepackage{tikz}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18,every tick label/.append style={font=\sffamily\scriptsize},/pgf/number format/assume math mode=true}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
+
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.7}
+\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.85}
+\raggedbottom
+
+% Licences. Add the date or "unmodified" where the licence asks for it.
+\newcommand{\CCBY}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\CCBYSA}{\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}}
+\newcommand{\CCBYNC}{\href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}}
+\newcommand{\CCBYNCND}{\href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0}}
+
+% \attribution{text}: the line under every figure or table that says where it comes from.
+\newcommand{\attribution}[1]{\par\vspace{.35\baselineskip}%
+  {\raggedright\footnotesize\sffamily\color{bookgray}#1\par}}
+% \reproduced{Authors}{their figure}{key}{licence}[changes]
+\NewDocumentCommand{\reproduced}{m m m m O{}}{\attribution{%
+  Reproduced from #1, fig.~#2~\cite{#3}. License: #4.\ifblank{#5}{}{ #5.}}}
+\newcommand{\bypermission}[4]{\attribution{%
+  Reproduced from #1, fig.~#2~\cite{#3}. #4. Reproduced with permission.}}
+\newcommand{\original}[1][]{\attribution{Original figure, drawn for this book.\ifblank{#1}{}{ #1}}}
+
+% \fromdata{text}: a figure drawn for this book from published numbers.
+\newcommand{\fromdata}[1]{\attribution{Original figure, drawn for this book from data reported by #1.}}
+
+% bookfigure: \begin{bookfigure}[placement]{label}{caption} ... \end{bookfigure}
+\NewDocumentEnvironment{bookfigure}{O{!htbp} m m}
+  {\begin{figure}[#1]\centering}
+  {\caption{#3}\label{fig:#2}\bookattrib\end{figure}}
+\newcommand{\bookattrib}{}
+\newcommand{\figsource}[1]{\renewcommand{\bookattrib}{#1}}
+
+% booktable: \begin{booktable}[placement]{label}{caption} ... \end{booktable}
+\NewDocumentEnvironment{booktable}{O{!htbp} m m}
+  {\begin{table}[#1]\caption{#3}\label{tab:#2}\small\sffamily}
+  {\end{table}}
+
+% booklongtable: a table that may run over several pages.
+% \begin{booklongtable}{label}{caption}{column spec}{header row without \\} rows \end{booklongtable}
+\NewDocumentEnvironment{booklongtable}{m m m m}
+  {\footnotesize\sffamily\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}%
+   \xltabular{\linewidth}{#3}\caption{#2}\label{tab:#1}\\\toprule #4\\\midrule\endfirsthead
+   \multicolumn{1}{@{}l}{\itshape continued}\\\toprule #4\\\midrule\endhead
+   \bottomrule\endfoot}
+  {\endxltabular}
+
+% ---------- references: Vancouver, numbered in order of citation ----------
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=99,minbibnames=99,
+            maxcitenames=2,giveninits=false,isbn=false,url=true,doi=true,autocite=inline]{biblatex}
+\addbibresource{bib/references.bib}
+\DeclareFieldFormat{labelnumberwidth}{#1.}
+\setlength{\bibitemsep}{.35\baselineskip}
+\renewcommand*{\bibfont}{\small\raggedright}
+\DeclareNameFormat{vanc}{\nameparts{#1}%
+  \ifnumgreater{\value{listcount}}{1}{\addcomma\space}{}%
+  \namepartfamily\ifdefvoid{\namepartgiven}{}{\space\namepartgiven}%
+  \ifdefvoid{\namepartsuffix}{}{\space\namepartsuffix}%
+  \ifboolexpr{test {\ifnumequal{\value{listcount}}{\value{liststop}}} and test {\ifmorenames}}{\addcomma\space et~al}{}}
+\DeclareFieldFormat{doi}{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newbibmacro{vanc:start}{\usebibmacro{bibindex}\usebibmacro{begentry}%
+  \ifnameundef{author}{}{\printnames[vanc]{author}\addperiod\space}%
+  \printfield[plain]{title}\iffieldundef{title}{}{\vancstop}}
+\DeclareFieldFormat{plain}{#1}
+% period after the title, unless the title ends in ? or !
+\newcommand{\vancstop}{\ifpunctmark{?}{\space}{\ifpunctmark{!}{\space}{\addperiod\space}}}
+\newbibmacro{vanc:end}{\iffieldundef{doi}{\iffieldundef{url}{}{\addspace Available from: \printfield[urlplain]{url}}}{\addspace\printfield{doi}}%
+  \usebibmacro{finentry}}
+\DeclareFieldFormat{urlplain}{\url{#1}}
+\DeclareBibliographyDriver{article}{\usebibmacro{vanc:start}%
+  \printfield[plain]{journaltitle}\addperiod\space\printfield[plain]{year}%
+  \iffieldundef{volume}{}{\addsemicolon\printfield[plain]{volume}}%
+  \iffieldundef{number}{}{\mkbibparens{\printfield[plain]{number}}}%
+  \iffieldundef{pages}{}{\addcolon\printfield[plain]{pages}}\addperiod
+  \iffieldundef{pubstate}{}{\space\printfield[plain]{pubstate}\addperiod}%
+  \usebibmacro{vanc:end}}
+\DeclareBibliographyDriver{inproceedings}{\usebibmacro{vanc:start}%
+  In: \printfield[plain]{booktitle}\addperiod\space\printfield[plain]{year}%
+  \iffieldundef{pages}{}{\addcolon\printfield[plain]{pages}}\addperiod\usebibmacro{vanc:end}}
+\DeclareBibliographyDriver{misc}{\usebibmacro{vanc:start}%
+  \printfield[plain]{howpublished}%
+  \iffieldundef{year}{}{\iffieldundef{howpublished}{}{\addsemicolon\space}\printfield[plain]{year}}%
+  \iffieldundef{note}{}{\space\mkbibbrackets{\printfield[plain]{note}}}\addperiod\usebibmacro{vanc:end}}
+\renewcommand*{\finentrypunct}{}
+
+% ---------- links ----------
+\usepackage[hidelinks,unicode,pdfusetitle]{hyperref}
+\hypersetup{colorlinks=true,allcolors=bookblue,
+  pdftitle={Artificial Intelligence in Neurology},pdfauthor={Cosimo Guerra}}
+\usepackage[capitalise,nameinlink]{cleveref}
+\urlstyle{same}
+
+% ---------- text shortcuts ----------
+\newcommand{\etal}{et~al}
+\newcommand{\CI}{95\%~CI}

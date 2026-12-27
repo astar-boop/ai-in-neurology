@@ -1,0 +1,18 @@
+% Original figure: the steps of the system by Islam et al, NPJ Digit Med 2023, redrawn as a diagram.
+\begin{tikzpicture}[font=\sffamily\footnotesize,x=1mm,y=1mm,
+  b/.style={draw=bookblue,fill=bookblue!5,line width=.6pt,rounded corners=1.2mm,minimum width=39mm,minimum height=31mm},
+  ar/.style={-{Stealth[length=2.2mm]},line width=.8pt,bookgray},t/.style={anchor=north,font=\sffamily\scriptsize\bfseries,align=center}]
+  \foreach \i/\x/\y/\n in {1/0/0/{1. Video of finger tapping},2/47/0/{2. Hand landmarks},3/94/0/{3. Angle over time},4/94/-39/{4. Movement features},5/47/-39/{5. Boosted decision trees},6/0/-39/{6. Severity score}} {\node[b] (b\i) at (\x,\y) {}; \node[t] at ([yshift=-1mm]b\i.north) {\n};}
+  \draw[ar] (b1)--(b2); \draw[ar] (b2)--(b3); \draw[ar] (b3)--(b4); \draw[ar] (b4)--(b5); \draw[ar] (b5)--(b6);
+  \begin{scope}[shift={(0,-2)}] \draw[line width=.8pt,rounded corners=.6mm,fill=white] (-11,-6) rectangle (11,8); \draw[line width=.8pt] (-14,-9) -- (14,-9) -- (11,-6) -- (-11,-6) -- cycle; \fill (0,7) circle (.5);
+    \draw[bookred,line width=1.4pt,line cap=round] (-3,-4) -- (-1,0) -- (3,4.5); \draw[bookred,line width=1.4pt,line cap=round] (-3,-4) -- (2,-2.5) -- (4.5,.5);\end{scope}
+  \begin{scope}[shift={(47,-3)}] \coordinate (w) at (-9,-7); \draw[bookgray!60,line width=.7pt] (w)--(-3,0)--(3,5)--(8,9) (w)--(0,-5)--(6,-3)--(10,0);
+    \foreach \p in {(-9,-7),(-3,0),(3,5),(8,9),(0,-5),(6,-3),(10,0)} \filldraw[draw=bookteal,fill=white,line width=.8pt] \p circle (.9);
+    \draw[bookamber,line width=1pt] (w) -- (8,9) (w) -- (10,0); \draw[bookamber,line width=1pt] ($(w)+(20:7)$) arc (20:43:7); \node[font=\sffamily\scriptsize,bookgray,anchor=east] at (-9.6,-5) {wrist};\end{scope}
+  \begin{scope}[shift={(80,-11)}] \draw[bookgray,line width=.5pt] (0,17) -- (0,0) -- (28,0); \draw[bookteal,line width=.8pt] plot[domain=0:27,samples=150] (\x,{8+(6.5-.12*\x)*sin(\x*95)}); \node[font=\sffamily\scriptsize,bookgray] at (14,-2.3) {time};\end{scope}
+  \node[align=center] at (94,-41) {speed\\amplitude\\frequency\\period};
+  \foreach \x in {37,47,57} {\begin{scope}[shift={(\x,-36)}] \draw[bookgray,line width=.6pt] (0,0)--(-2.2,-4) (0,0)--(2.2,-4) (-2.2,-4)--(-3.4,-8) (-2.2,-4)--(-1,-8) (2.2,-4)--(1,-8) (2.2,-4)--(3.4,-8); \foreach \p in {(0,0),(-2.2,-4),(2.2,-4),(-3.4,-8),(-1,-8),(1,-8),(3.4,-8)} \filldraw[draw=bookblue,fill=bookblue!15,line width=.5pt] \p circle (.8);\end{scope}}
+  \node[font=\sffamily\scriptsize,bookgray] at (47,-48.5) {LightGBM};
+  \foreach \i/\c in {0/8,1/22,2/38,3/56,4/78} {\fill[bookred!\c] (-15+6*\i,-44) rectangle ++(6,6); \node at (-12+6*\i,-41) {\i};}
+  \draw[bookgray,line width=.5pt] (-15,-44) rectangle (15,-38); \node[font=\sffamily\scriptsize,bookgray] at (0,-47) {0 normal, 4 most severe};
+\end{tikzpicture}

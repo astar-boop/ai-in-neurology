@@ -1,0 +1,26 @@
+% !TeX program = lualatex
+% Proof of the figures drawn for the clinical chapters. Build: latexmk -outdir=build-fig figures/replacements.tex
+\documentclass[fontsize=10.5pt,paper=170mm:240mm,DIV=11,parskip=false]{scrbook}
+\input{preamble}
+\begin{document}
+\chapter*{Figures drawn for the clinical chapters}
+\setcounter{chapter}{1}
+\newcommand{\full}[1]{\resizebox{\linewidth}{!}{\input{figures/#1}}}
+\figsource{\fromdata{Albers \etal~\cite{albers2018thrombectomy}}}
+\begin{bookfigure}{mismatch}{The mismatch DEFUSE 3 looked for, in one patient. A large hypoperfused region surrounds a small estimated core. The table compares the patient's values with the trial's imaging criteria.}\full{fig-mismatch}\end{bookfigure}
+\figsource{\fromdata{Martins \etal~\cite{martins2018ghost} and Ballout \etal~\cite{ballout2023ghost}}}
+\begin{bookfigure}{ghostcore}{Ghost infarct core. (A)~Among 123 patients treated with thrombectomy, those whose core had been overestimated by more than 10~mL had recanalized earlier. Circles are schematic and not to scale. (B)~Frequency of overestimation across studies with perfusion imaging within 6 hours.}\full{fig-ghostcore}\end{bookfigure}
+\figsource{\original[The example is invented; volumes, counts, and Dice coefficients are computed from the squares shown.]}
+\begin{bookfigure}{segmentation-metrics}{Why volume overlap and lesion count can disagree. Blue, squares shared with the reference; amber, added; red, missed. (B)~Joining a small lesion to a large one barely changes the volume but lowers the count. (C)~A margin drawn too wide changes the volume and leaves the count intact. (D)~Missing two of four lesions costs little in Dice.}\full{fig-segmentation-metrics}\end{bookfigure}
+\figsource{\fromdata{Palmqvist \etal~\cite{palmqvist2021prediction}}}
+\begin{bookfigure}{auc-mci}{Predicting Alzheimer's disease dementia within four years in 247 BioFINDER patients, 53 of whom progressed. Cognition means tests of memory and executive function. APOE, number of ε4 alleles; MRI, cortical thickness; NfL, plasma neurofilament light chain.}\full{fig-auc-mci}\end{bookfigure}
+\figsource{\fromdata{Coley \etal~\cite{coley2023external}}}
+\begin{bookfigure}{eradar}{eRADAR in three settings. (A)~Discrimination held up outside the research cohort. (B)~The positive predictive value did not. The outcome was a consensus diagnosis in ACT and a new diagnosis code within 12 months at KPWA and UCSF.}\full{fig-eradar}\end{bookfigure}
+\figsource{\fromdata{Milea \etal~\cite{milea2020artificial}. Counts are rounded}}
+\begin{bookfigure}{papilledema}{What a papilledema detector would do with 1,000 fundus photographs, at the 9.5\% prevalence assumed by the authors, with a sensitivity of 96.4\% and a specificity of 84.7\%. About two alerts in five are correct, while a photograph that is not flagged almost always shows no papilledema.}\full{fig-papilledema}\end{bookfigure}
+\figsource{\attribution{Original diagram, drawn for this book from the description by Islam \etal~\cite{islam2023ai}.}}
+\begin{bookfigure}{fingertapping}{From a webcam video to a severity score. The angle between the tips of the thumb and index finger, with its vertex at the wrist, becomes a signal over time from which the features are computed.}\full{fig-fingertapping}\end{bookfigure}
+\figsource{\fromdata{Schwedt \etal~\cite{schwedt2015accurate}, Tu \etal~\cite{tu2020fmri}, Sebastianelli \etal~\cite{sebastianelli2025artificial}, and Urhan \etal~\cite{urhan2026differential}}}
+\begin{bookfigure}{migraine-accuracy}{Accuracy reported in neuroimaging and neurophysiology studies of migraine, by level of validation and difficulty of the comparison.}\full{fig-migraine-accuracy}\end{bookfigure}
+\printbibliography
+\end{document}

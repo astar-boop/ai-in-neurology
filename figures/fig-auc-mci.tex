@@ -1,0 +1,16 @@
+% Original figure. Values: Palmqvist et al, Nat Med 2021 (247 patients, 53 progressed).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=66mm,height=72mm,scale only axis=false,xmin=.6,xmax=1,ymin=.4,ymax=6.6,
+  xlabel={AUC (95\% CI)},ytick=\empty,axis x line*=bottom,axis y line=none,clip=false,
+  xtick={.6,.7,.8,.9,1},xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill},
+  xmajorgrids,grid style={bookgray!20}]
+  \addplot+[only marks,mark=square*,mark size=2.2pt,bookblue,mark options={fill=bookblue},error bars/.cd,x dir=both,x explicit,error bar style={line width=.9pt}]
+    coordinates {(.92,6) +- (.03,0) (.90,4) +- (.04,0) (.81,2) +- (.06,0)};
+  \addplot[only marks,mark=square*,mark size=2.2pt,bookblue,error bars/.cd,x dir=plus,x explicit,error bar style={line width=.9pt}] coordinates {(.92,5) +- (.03,0) (.89,3) +- (.04,0)};
+  \addplot[only marks,mark=none,bookblue,error bars/.cd,x dir=minus,x explicit,error bar style={line width=.9pt}] coordinates {(.92,5) +- (.04,0) (.89,3) +- (.05,0)};
+  \addplot[only marks,mark=*,mark size=2.6pt,bookred,error bars/.cd,x dir=plus,x explicit,error bar style={line width=.9pt}] coordinates {(.72,1) +- (.06,0)};
+  \addplot[only marks,mark=none,bookred,error bars/.cd,x dir=minus,x explicit,error bar style={line width=.9pt}] coordinates {(.72,1) +- (.07,0)};
+  \foreach \y/\a/\b/\v in {6/{Best-fitting model}/{p-tau217, cognition, APOE, MRI, NfL}/{0.92 (0.89–0.95)},5/{Parsimonious model}/{p-tau217, cognition, APOE, MRI}/{0.92 (0.88–0.95)},4/{p-tau217, cognition, and APOE}/{memory, executive function, APOE alleles}/{0.90 (0.86–0.94)},3/{p-tau217 and cognition}/{memory and executive function}/{0.89 (0.84–0.93)},2/{p-tau217 only}/{blood test alone}/{0.81 (0.75–0.87)},1/{Memory clinic physicians}/{before biomarker results}/{0.72 (0.65–0.78)}}{
+    \edef\x{\noexpand\node[anchor=east,align=right] at (axis cs:.59,\y) {\noexpand\textbf{\a}\noexpand\\[-1pt]\noexpand\scriptsize\noexpand\color{bookgray}\b};\noexpand\node[anchor=west,font=\noexpand\sffamily\noexpand\scriptsize] at (axis cs:1.01,\y) {\v};}\x}
+\end{axis}
+\end{tikzpicture}

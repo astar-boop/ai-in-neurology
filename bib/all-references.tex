@@ -1,0 +1,9 @@
+% !TeX program = lualatex
+% Proof of the whole reference list.
+% Build from the main folder: latexmk bib/all-references.tex
+\documentclass[fontsize=10.5pt,paper=170mm:240mm,DIV=11,parskip=false,toc=bibliography]{scrbook}
+\input{preamble}
+\begin{document}
+\input{bib/nocite-all}
+\printbibliography[title={References (1--359)}]
+\end{document}

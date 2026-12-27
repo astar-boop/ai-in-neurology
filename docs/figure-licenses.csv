@@ -1,0 +1,59 @@
+figure_label,number_dec_2026,reference_key,doi,license,status,license_read_at
+nested,1.1,,,original,original figure drawn for this book,
+sixmodels,1.2,,,original,original figure drawn for this book,
+wilting2026deep,3.1,wilting2026deep,https://doi.org/10.1093/esj/aakag007,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC12965810/
+nawabi2025cross,3.2,nawabi2025cross,https://doi.org/10.1093/radadv/umaf012,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC12429176/
+park2019deep,3.3,park2019deep,https://doi.org/10.1001/jamanetworkopen.2019.5600,CC BY 4.0,usable with attribution,PubMed/PMC record
+din2023detection,3.4,din2023detection,https://doi.org/10.1136/jnis-2022-019456,CC BY 4.0,usable with attribution,PubMed/PMC record
+thanellas2023development,3.5,thanellas2023development,https://doi.org/10.1212/WNL.0000000000201710,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC10033159/
+mair2022external,3.6,mair2022external,https://doi.org/10.1002/ana.26495,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC9826303/
+luijten2022diagnostic,3.7,luijten2022diagnostic,https://doi.org/10.1136/neurintsurg-2021-017842,CC BY-NC 4.0,"usable with attribution, noncommercial",PubMed/PMC record
+kim2025automated,3.8,kim2025automated,https://doi.org/10.1136/jnis-2024-022254,CC BY-NC 4.0,"usable with attribution, noncommercial",PubMed/PMC record
+mismatch,3.9,albers2018thrombectomy,https://doi.org/10.1056/NEJMoa1713973,original,original figure drawn for this book,
+muehlen2022prognostic,3.10,muehlen2022prognostic,https://doi.org/10.3390/tomography8030109,CC BY 4.0,usable with attribution,PubMed/PMC record
+ghostcore,3.11,martins2018ghost,https://doi.org/10.1159/000490117,original,original figure drawn for this book,
+martinezgutierrez2023automated,3.12,martinezgutierrez2023automated,https://doi.org/10.1001/jamaneurol.2023.3206,CC BY 4.0,usable with attribution,PubMed/PMC record
+zhang2026effect,3.13,zhang2026effect,https://doi.org/10.1136/bmj-2025-085810,CC BY-NC 4.0,"usable with attribution, noncommercial",PubMed/PMC record
+titovs2026quantifying,3.14,titovs2026quantifying,https://doi.org/10.3390/medicina62010060,CC BY 4.0,usable with attribution,PubMed/PMC record
+segmentation-metrics,3.15,kuijf2019standardized,https://doi.org/10.1109/TMI.2019.2905770,original,original figure drawn for this book,
+gesierich2025technical,3.16,gesierich2025technical,https://doi.org/10.1016/j.cccb.2025.100393,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",https://scholarlypublications.universiteitleiden.nl/handle/1887/4295798
+sudre2024where,3.17,sudre2024where,https://doi.org/10.1016/j.media.2023.103029,CC BY-SA 4.0 (arXiv),"usable with attribution, share alike",https://arxiv.org/abs/2208.07167
+kural2022accurate,4.1,kural2022accurate,https://doi.org/10.1111/epi.17206,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",https://pmc.ncbi.nlm.nih.gov/articles/PMC9148170/
+kamousi2021monitoring,4.2,kamousi2021monitoring,https://doi.org/10.1007/s12028-020-01120-0,CC BY 4.0,usable with attribution,PubMed/PMC record
+pavel2020machine,4.3,pavel2020machine,https://doi.org/10.1016/S2352-4642(20)30239-X,CC BY 4.0,usable with attribution,PubMed/PMC record
+onorati2021prospective,4.4,onorati2021prospective,https://doi.org/10.3389/fneur.2021.724904,CC BY 4.0,usable with attribution,https://dspace.mit.edu/bitstream/1721.1/146599/2/fneur-12-724904.pdf
+baud2018multi,4.5,baud2018multi,https://doi.org/10.1038/s41467-017-02577-y,CC BY 4.0,usable with attribution,PubMed/PMC record
+spitzer2022interpretable,4.6,spitzer2022interpretable,https://doi.org/10.1093/brain/awac224,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC9679165/
+kersting2025detection,4.7,kersting2025detection,https://doi.org/10.1111/epi.18240,CC BY-NC 4.0,"usable with attribution, noncommercial",https://pmc.ncbi.nlm.nih.gov/articles/PMC11997906/
+eriksson2023predicting,4.8,eriksson2023predicting,https://doi.org/10.1111/epi.17637,CC BY 4.0,usable with attribution,https://discovery-pp.ucl.ac.uk/id/eprint/10169330
+xue2024ai,5.1,xue2024ai,https://doi.org/10.1038/s41591-024-03118-z,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC11485262/
+qiu2022multimodal,5.2,qiu2022multimodal,https://doi.org/10.1038/s41467-022-31037-5,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC9209452/
+pemberton2021automated,5.3,pemberton2021automated,https://doi.org/10.1007/s00330-020-07455-8,CC BY 4.0,usable with attribution,PubMed/PMC record
+auc-mci,5.4,palmqvist2021prediction,https://doi.org/10.1038/s41591-021-01348-z,original,original figure drawn for this book,
+jannati2025concurrent,5.5,jannati2025concurrent,https://doi.org/10.1186/s13195-025-01913-5,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",https://pmc.ncbi.nlm.nih.gov/articles/PMC12699934/
+luz2024overview,5.6,luz2024overview,https://doi.org/10.1109/OJSP.2024.3378595,CC BY 4.0,usable with attribution,PubMed/PMC record
+eradar,5.7,coley2023external,https://doi.org/10.1007/s11606-022-07736-6,original,original figure drawn for this book,
+boustani2025digital,5.8,boustani2025digital,https://doi.org/10.1001/jamanetworkopen.2025.42222,CC BY 4.0,usable with attribution,PubMed/PMC record
+sima2024artificial,5.9,sima2024artificial,https://doi.org/10.1001/jamanetworkopen.2023.55800,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",PubMed/PMC record
+sima2024artificial-2,5.10,sima2024artificial,https://doi.org/10.1001/jamanetworkopen.2023.55800,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",PubMed/PMC record
+vaillancourt2025automated,6.1,vaillancourt2025automated,https://doi.org/10.1001/jamaneurol.2025.0112,CC BY 4.0,usable with attribution,PubMed/PMC record
+woodrow2020blinded,6.2,woodrow2020blinded,https://doi.org/10.1038/s41531-020-00136-9,CC BY 4.0,usable with attribution,PubMed/PMC record
+fingertapping,6.3,islam2023ai,https://doi.org/10.1038/s41746-023-00905-9,original,original figure drawn for this book,
+yang2022artificial,6.4,yang2022artificial,https://doi.org/10.1038/s41591-022-01932-x,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC9556299/
+brontestewart2025long,6.5,brontestewart2025long,https://doi.org/10.1001/jamaneurol.2025.2781,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",PubMed/PMC record
+haring2025phenotypical,6.6,haring2025phenotypical,https://doi.org/10.1002/mds.70032,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC12710121/
+barnett2023real,7.1,barnett2023real,https://doi.org/10.1038/s41746-023-00940-6,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC10587188/
+masson2026performances,7.2,masson2026performances,https://doi.org/10.1038/s41598-026-52150-1,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",https://pmc.ncbi.nlm.nih.gov/articles/PMC13402319/
+barquero2020rimnet,7.3,barquero2020rimnet,https://doi.org/10.1016/j.nicl.2020.102412,CC BY 4.0,usable with attribution,https://cibm.ch/wp-content/uploads/1-s2.0-S2213158220302497-main.pdf
+cortese2025deep,7.4,cortese2025deep,https://doi.org/10.1212/WNL.0000000000214075,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",PubMed/PMC record
+eshaghi2021identifying,7.5,eshaghi2021identifying,https://doi.org/10.1038/s41467-021-22265-2,CC BY 4.0,usable with attribution,PubMed/PMC record
+verdudiaz2025myo,8.1,verdudiaz2025myo,https://doi.org/10.1002/jcsm.13815,CC BY 4.0,usable with attribution,https://openaccess.sgul.ac.uk/id/eprint/117838
+yoo2026deep,8.2,yoo2026deep,https://doi.org/10.1371/journal.pone.0339691,CC BY 4.0,usable with attribution,PubMed/PMC record
+stegmann2020early,8.3,stegmann2020early,https://doi.org/10.1038/s41746-020-00335-x,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC7555482/
+card2026long,8.4,card2026long,https://doi.org/10.1038/s41591-026-04414-6,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC13375540/
+servais2024evidentiary,8.5,servais2024evidentiary,https://doi.org/10.1038/s41598-024-80177-9,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",https://pmc.ncbi.nlm.nih.gov/articles/PMC11606965/
+kwon2020machine,9.1,kwon2020machine,https://doi.org/10.1038/s41598-020-70992-1,CC BY 4.0,usable with attribution,PubMed/PMC record
+migraine-accuracy,9.2,,,original,original figure drawn for this book,
+papilledema,9.3,milea2020artificial,https://doi.org/10.1056/NEJMoa1917130,original,original figure drawn for this book,
+faisal2026forecasting,9.4,faisal2026forecasting,https://doi.org/10.1186/s10194-026-02346-7,CC BY 4.0,usable with attribution,https://pmc.ncbi.nlm.nih.gov/articles/PMC13036945/
+romozzi2025nomogram,9.5,romozzi2025nomogram,https://doi.org/10.1186/s10194-025-02138-5,CC BY-NC-ND 4.0,"usable with attribution, noncommercial, unmodified",PubMed/PMC record

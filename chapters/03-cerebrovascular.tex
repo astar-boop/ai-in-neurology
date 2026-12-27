@@ -1,0 +1,310 @@
+\chapter{Cerebrovascular disease}
+\label{ch:cerebrovascular}
+
+\section{From image to decision}
+
+In acute stroke, noncontrast CT, CT angiography, and perfusion imaging describe complementary aspects of one event. The first shows blood and early changes in the brain tissue, the second locates the blocked artery, and the third estimates how the hemodynamic deficit is distributed. To see what AI adds, one has to follow the information each scan produces up to the decision it might change. Locating an occlusion can get the team called in sooner, while an imprecise estimate of the ischemic extent can affect which patients are selected for treatment~\cite{martinezgutierrez2023automated,mair2022external,albers2018thrombectomy}. The path runs from the ambulance to the hospital network, and from the acute phase to small vessel disease. At each study along it, the reader should ask who is measuring, the model or the physician, against what reference, and in what unit of count. How common the finding was and how the study was designed matter just as much.
+
+\section{Before the hospital}
+
+In the field, the only information available is what the ambulance crew collects. A Dutch study by Garcia \etal{}, covering 3,320 prehospital stroke code activations, set the task of recognizing either an anterior circulation occlusion or an intracranial hemorrhage. Balanced accuracy, the mean of sensitivity and specificity, was 82.1\% for a machine learning model, 79.0\% for logistic regression, and 74.5\% for the Rapid Arterial oCclusion Evaluation (RACE) scale. Logistic regression was better calibrated, however: its probabilities matched the observed frequencies more closely~\cite{garcia2026machine}. Machine learning gained about three points over a traditional statistical model, an advantage the authors themselves consider limited.
+
+\section{Intracranial hemorrhage: detection, subtypes, and prevalence}
+
+Once the patient reaches the hospital, noncontrast CT is the first test of what the ambulance crew could only suspect. When a focal deficit has come on suddenly, blood on the CT immediately changes both the diagnosis and the course of treatment. To judge an alert system, though, we need to know which hemorrhages went into its sensitivity estimate. An intraparenchymal hematoma and a thin extra-axial collection may be recorded as the same yes or no in a study, yet the two pose different perceptual problems.
+
+Sriwastwa \etal{} retrospectively reviewed 1,434 consecutive stroke code CTs from a specialized center. Thirty-two scans were severely degraded by motion. In the 1,402 that could be assessed, the system flagged 105 of the 129 hemorrhages documented by the radiological reference (\cref{tab:ich-detection}). Sensitivity ranged from 94\% for intra-axial hemorrhages to 43\% for isolated extra-axial ones, so the overall figure has to be read with the anatomical distribution of the bleeds in mind~\cite{sriwastwa2026automated}.
+
+\begin{booktable}{ich-detection}{Automated detection of intracranial hemorrhage in assessable stroke code CTs~\cite{sriwastwa2026automated}.}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}LLL@{}}
+    \toprule
+    \textbf{Software result} & \textbf{Hemorrhage present} & \textbf{Hemorrhage absent}\\
+    \midrule
+    Flagged & 105 & 18\\\addlinespace
+    Not flagged & 24 & 1,255\\\addlinespace
+    Total & 129 & 1,273\\
+    \bottomrule
+  \end{tabularx}
+\end{booktable}
+
+Two more weak points emerged when Chavoshi \etal{} examined 101,944 CTs from 17 facilities. Overall sensitivity was 82.2\%, but it fell to 45.5\% for subacute hemorrhages and to 74.8\% for those up to 10~mm. The reference was extracted from the radiology reports with a language model, which may explain some of the disagreements~\cite{chavoshi2026real}.
+
+A meta-analysis by Alexopoulos \etal{} brought together 51 studies on automated detection of intracranial hemorrhage on noncontrast CT, with clinicians' assessment as the reference~\cite{alexopoulos2026diagnostic}. Pooled sensitivity was 94.5\% (\CI{} 92.4–96.0) and specificity 95.3\% (93.1–96.9). Another comparison is more instructive. Algorithms authorized by the US Food and Drug Administration had a sensitivity of 90.7\% (87.1–93.4), against 95.5\% (93.4–96.9) for those without authorization, while specificities were similar at 95.8\% and 95.7\%~\cite{alexopoulos2026diagnostic}. One possible explanation, which the meta-analysis does not test, is that commercial products have more often been measured on consecutive series like those of Sriwastwa \etal{} and Chavoshi \etal{}, whereas many research models have been tried on selected sets~\cite{sriwastwa2026automated,chavoshi2026real}. The authors conclude that the algorithms are as accurate as expert clinicians. A pooled estimate does not say which hemorrhages are missed, however, and for the individual patient the small, subacute, and extra-axial ones are those that matter.
+
+Anyone who receives an alert wants to know how often such alerts are right, that is, the positive predictive value (PPV). In \cref{tab:ich-detection} about 9\% of the CTs showed hemorrhage and 105 of the 123 alerts were correct, a PPV of 85\%~\cite{sriwastwa2026automated}. In teleradiology, where the prevalence was 2.70\% across 61,704 CTs, Del Gaizo \etal{} found a PPV of 21.1\%. About four alerts in five concerned scans without hemorrhage, and reading these took on average over a minute longer than reading negative scans had taken in the earlier period. Specificity was lower too, 92.1\% against almost 99\%. Even so, when a finding is rare a few false positives are enough to outnumber the true ones, and the time lost may outweigh the benefit~\cite{delgaizo2024deep}.
+
+The benefit also depends on who is reading. Fussell \etal{} carried out the only study in this chapter that had medical students among its readers. With a simulated aid, the students' accuracy rose by 11.0 percentage points, the residents' did not change significantly, and reading for hemorrhage took longer~\cite{fussell2024artificial}. The aid helped the less experienced readers more, though under simulated conditions and on an enriched set of cases.
+
+\section{Hematoma volume and expansion}
+
+Once a hemorrhage has been identified, the question is how large it is. A useful measurement has to assign the blood correctly to the parenchyma or the ventricular system, and to tell the hematoma from the surrounding hypodensity. Wilting \etal{} trained a three-dimensional U-Net on 301 baseline CTs and validated it in an external multicenter cohort of 141 patients with spontaneous intracerebral hemorrhage. \Cref{fig:wilting2026deep} shows how the task changes when blood reaches the ventricle~\cite{wilting2026deep}.
+
+\figsource{\reproduced{Wilting \etal{}}{2}{wilting2026deep}{\CCBY}}
+\begin{bookfigure}{wilting2026deep}{Segmentation on baseline CT. In (A) the deep hematoma extends into the ventricles; in (B) it is confined to the parenchyma. From left to right, source image, manual outlines, and automated result. Red, hematoma (ICH); violet, intraventricular blood (IVH); green, perihematomal edema (PHO).}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/wilting2026deep}
+\end{bookfigure}
+
+Agreement with the manual outlines was measured with the Dice coefficient, which expresses how far two segmentations overlap. It is 1 when they coincide and 0 when they have no voxel in common. Median Dice was 0.93 for the hematoma (interquartile range 0.91–0.94), 0.75 for intraventricular blood, and 0.53 for edema. For hematoma volume, the mean difference was −0.48~mL, with limits of agreement, the interval that contains about 95\% of individual differences, from −8.21 to +7.26~mL. A mean error below one milliliter can therefore coexist with individual differences of several milliliters. Measuring expansion between two CTs would also require checking the error in the change over time, but in this study validation covered the baseline scan~\cite{wilting2026deep}.
+
+Nawabi \etal{} also tested the move to external centers. With an nnU-Net, Dice was 0.91 for the hematoma, 0.76 for intraventricular blood, and 0.71 for edema. In the external data, Dice for edema, already the hardest task, dropped to 0.61, and for the hematoma to 0.85. \Cref{fig:nawabi2025cross} shows where the errors cluster~\cite{nawabi2025cross}.
+
+\figsource{\reproduced{Nawabi \etal{}}{5}{nawabi2025cross}{\CCBY}}
+\begin{bookfigure}{nawabi2025cross}{Segmentation of the hematoma and perihematomal edema in five cases. From left to right, noncontrast CT, manual outlines, and the network's result. (A)~True positive. (B)~False positive. (C)~False negative. (D) and (E)~True negatives. Arrowheads mark the findings discussed.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/nawabi2025cross}
+\end{bookfigure}
+
+Predicting whether a hematoma will grow is a different task from measuring it. Li \etal{} built a model on noncontrast CT using 2,484 patients from 84 centers for development and internal validation, then tested it prospectively on 500 patients from another 26 centers. They reported the area under the receiver operating characteristic (ROC) curve, which relates sensitivity to false positives as the threshold moves; the area (AUC) is 0.5 for a random classification and 1 for a perfect one. In the prospective cohort it was 0.806 (95\% confidence interval [CI] 0.750–0.859), against 0.699 for the BAT score in the same patients. The cohorts were Chinese. How the model relates to the spot sign on CT angiography, the focus of contrast within the hematoma that is associated with expansion, remains to be tested~\cite{li2025deep}.
+
+\section{Aneurysms and subarachnoid hemorrhage}
+
+Of the causes of hemorrhage, an aneurysm is the one that CT angiography can show before it ruptures. Park \etal{} took unruptured intracranial aneurysms as their target. Their network, HeadXNet, produced a three-dimensional segmentation that could be overlaid on the source images. Eight clinicians read the same 115 scans, from 82 patients, with and without the overlay. \Cref{fig:park2019deep} shows what extra information they had in the assisted session~\cite{park2019deep}.
+
+\figsource{\reproduced{Park \etal{}}{1}{park2019deep}{\CCBY}}
+\begin{bookfigure}{park2019deep}{Crossover study of CT angiography reading. (A)~Order of the sessions, two weeks apart. (B)~Reconstructions without assistance. (C)~Overlay of the region flagged by the network.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/park2019deep}
+\end{bookfigure}
+
+The readers' mean sensitivity rose by 5.9 percentage points (\CI{} 2.8–9.1), while for specificity the difference was 1.6 percentage points (\CI{} −1.0 to 4.1). Agreement between readers, measured by Fleiss' κ, went from 0.799 to 0.859. Because every clinician read the same scans both ways, the average improvement within that group is interpretable. Its applicability elsewhere is limited by the single-center selection and by the exclusion of scans with hemorrhage, ruptured aneurysms, or surgical material. Rupture risk would also call for observation over time and a specific clinical outcome~\cite{park2019deep}.
+
+In the meta-analysis by Din \etal{}, with 43 studies, almost all of them retrospective, pooled sensitivity was similar for the software alone, at 91.2\% (\CI{} 82.2–95.8\%), and for assisted reading, at 90.3\%, while false positives fell from 16.5\% to 7.9\%. In \cref{fig:din2023detection} the summary point for assisted reading lies at a lower false positive rate. The confidence regions are wide, though, and the two groups contain different studies, so the comparison does not prove that assistance reduces false alerts~\cite{din2023detection}.
+
+\figsource{\reproduced{Din \etal{}}{3}{din2023detection}{\CCBY}}
+\begin{bookfigure}{din2023detection}{Summary ROC (SROC) curves for automated detection of intracranial aneurysms. (A)~Software assessed alone. (B)~Assisted reading.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/din2023detection}
+\end{bookfigure}
+
+Hu \etal{}, in China, took the two questions in turn. They began with what the model sees. On 900 CT angiograms checked against catheter angiography, sensitivity per patient was 94.3\% (\CI{} 92.1–96.1\%) for the model and 65.8\% for clinicians. They then measured how much the reader changes: with assistance, the AUC of 48 clinicians went from 0.795 to 0.878~\cite{hu2024deep}.
+
+Goldberg-Stein \etal{} brought the evaluation into everyday practice with a prospective study in shadow mode. An algorithm authorized by the Food and Drug Administration analyzed 3,856 consecutive CT angiograms without the radiologists knowing its result~\cite{goldbergstein2026prospective}. Of these scans, 5.1\% were positive. Sensitivity was 84.6\% (\CI{} 78.7–89.4\%) for the software and 71.8\% (\CI{} 64.9–77.9\%) for the radiologists, with similar specificities of 98.7\% and 98.5\%. The software added 55 aneurysms to the 140 the radiologists had recognized, but more than half of them (56.4\%) measured less than 3~mm, a size at which the clinical meaning of the finding is still unsettled. Yield depended on the setting: finding one more aneurysm took about 29 scans in inpatients and about 130 in outpatients. The reference standard was a hybrid, because a neuroradiologist reviewed only the discordant cases. Aneurysms that both missed remain invisible, and the sensitivities are probably overestimated. Park \etal{} and Hu \etal{} used paired readings to measure the assisted reader. Goldberg-Stein \etal{} measured something else, how much more the software finds in routine work~\cite{park2019deep,hu2024deep}.
+
+Once an aneurysm has been found, the question is whether it will rupture. A systematic review by Bonyadi \etal{} collected 78 studies, published up to November 2025, that applied AI models to the aneurysm features associated with rupture~\cite{bonyadi2026artificial}. Most of the signs that kept recurring were already known: a location on the anterior communicating artery or at a bifurcation, hypertension, multiple aneurysms, and an irregular, elongated shape. Internal carotid aneurysms appeared more stable. For wall shear stress, a hemodynamic measure, the studies did not agree even on the direction of the association~\cite{bonyadi2026artificial}.
+
+By PROBAST+AI, a tool that assesses the risk of bias in studies of prediction models, only 6 of the 78 studies (7.7\%) were at low risk; the risk was unclear for 28 and high for 44. A language model proposed these judgments and human reviewers then revised them~\cite{bonyadi2026artificial}. The most instructive limitation lies in the design. Most studies compared aneurysms that had already ruptured with intact ones, and rupture can change the shape of the sac and the flow inside it. A model may therefore be recognizing the consequences of rupture instead of predicting it. A smaller subgroup assessed aneurysms that were still intact. In one of these studies, with three years of observation and an outcome that included rupture or growth of more than 20\%, the combined model had an AUC of 0.811~\cite{bonyadi2026artificial}. This is the observation over time that was already missing in the study by Park \etal{}~\cite{park2019deep}. Until it is available, a high AUC for telling ruptured from intact aneurysms does not say which aneurysm to treat.
+
+When the aneurysm ruptures, the finding to look for on noncontrast CT becomes subarachnoid hemorrhage (SAH). The U-Net published by Thanellas \etal{} recognized 136 of the 137 hemorrhages in the external validation (99.3\%), but with a specificity of 63.2\% it also flagged more than a third of the 1,242 controls. \Cref{fig:thanellas2023development} shows that the same scan can be annotated by patient, by slice, or by pixel. Counted by slice, the same scans gave a sensitivity of 87.4\% and a specificity of 95.3\%, so the error profile changes with the unit of count~\cite{thanellas2023development}.
+
+\figsource{\reproduced{Thanellas \etal{}}{1}{thanellas2023development}{\CCBY}}
+\begin{bookfigure}{thanellas2023development}{Levels of annotation of subarachnoid hemorrhage (SAH) on noncontrast CT. (A)~By patient. (B)~By slice. (C)~By pixel.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/thanellas2023development}
+\end{bookfigure}
+
+\section{Early ischemic signs and ASPECTS}
+
+With hemorrhage ruled out, the same CT is read for early signs of ischemia. The Alberta Stroke Program Early CT Score (ASPECTS) describes how far they extend across ten regions of the middle cerebral artery territory. The score starts at ten, and one point is taken off for each region involved. It therefore keeps a link to the anatomy of the lesion, but two regions of very different volume count for one point each. Even two readers who agree on the total may have identified different regions~\cite{mair2022external}.
+
+Mair \etal{} put e-ASPECTS through an independent validation on data from nine studies, 4,100 patients in all. Experts had assigned an ASPECTS to 3,035 scans, and in 2,084 of these (69\%) the software's score was within one point of the reference. When a decision turns on two adjacent values, that one point can settle it. The scores matched exactly in 1,406 scans (46\%). In 44 scans the experts and the software pointed to opposite hemispheres, so a small numerical difference can hide a disagreement about the side~\cite{mair2022external}.
+
+The Bland–Altman plot in \cref{fig:mair2022external} shows these differences scan by scan~\cite{mair2022external}.
+
+\figsource{\reproduced{Mair \etal{}}{3}{mair2022external}{\CCBY}}
+\begin{bookfigure}{mair2022external}{Bland–Altman plot of the 3,035 scans. The vertical axis shows the difference between the experts' score and that of e-ASPECTS, the horizontal axis their mean. Open circles, left hemisphere; filled circles, right hemisphere; dashed lines, limits of agreement.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/mair2022external}
+\end{bookfigure}
+
+In the representative population the authors examined, accuracy for the presence of ischemic signs was 71\% (\CI{} 70–72\%). Both the question and the denominator differ here from those of the score comparison. Faced with an unexpected value, the most useful clinical check is to go back to the regions the software marked and work out which of them explain the discrepancy~\cite{mair2022external}.
+
+Are these differences larger than those between two experts? In the meta-analysis by Adamou \etal{}, with 11 studies and 1,976 patients, agreement was measured by the intraclass correlation coefficient (ICC), which is 1 when two measurements always coincide. Against a reference based on follow-up imaging, diffusion MRI, or consensus, the ICC was 0.72 (\CI{} 0.61–0.80) for the software and 0.62 for a single expert. Between two experts it was 0.72, and between software and expert 0.54~\cite{adamou2023artificial}. The software came as close to the reference as an expert did, but it differed from an expert more than two experts differed from each other.
+
+\section{Large vessel and distal occlusions}
+
+From the brain tissue we turn to the vessel. Between the trunk of the middle cerebral artery and its branches in the sylvian fissure, the caliber of the vessel changes, and so does the meaning of an asymmetry with the other side. The definition of \enquote{target occlusion} also varies between studies and between software versions.
+
+Matsoukas \etal{} prospectively collected 1,822 consecutive CT angiograms performed during stroke code activations. Radiologists identified 190 occlusions, 142 of them in the carotid terminus, M1, or M2. When the target was widened to include M2, the software's sensitivity on the same set of scans fell by about nineteen percentage points, with specificity unchanged (\cref{tab:occlusion-target}). Only the anatomical definition had changed~\cite{matsoukas2023ai}.
+
+A comparison of two Dutch cohorts also makes the effect of patient selection visible. Luijten \etal{} assessed one algorithm in the MR CLEAN registry, which consists of patients who received endovascular treatment, and in the PRESTO cohort of suspected stroke. The share of M2 occlusions located correctly was much lower in the second cohort, and the authors point to the greater variety of M2 occlusions in PRESTO. The segment label alone leaves open which branches are actually represented. The error in \cref{fig:luijten2022diagnostic} is of another kind: in two patients, the box the software uses to mark the occlusion falls far from the occluded vessel~\cite{luijten2022diagnostic}.
+
+\figsource{\reproduced{Luijten \etal{}}{2}{luijten2022diagnostic}{\CCBYNC}}
+\begin{bookfigure}{luijten2022diagnostic}{Output of the algorithm in two patients, on maximum intensity projections (MIP) of the CT angiogram in the three planes. These projections combine the vessels from several slices into one image. (A)~Occlusion of a left M2 branch, with the box lower down, in the temporal lobe. (B)~Occlusion of the left intracranial internal carotid artery, with the box on the bifurcation of the right middle cerebral artery.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/luijten2022diagnostic}
+\end{bookfigure}
+
+\Cref{tab:occlusion-target} adds the meta-analysis by Liu \etal{} and the series by Sriwastwa \etal{}, and in all of them sensitivity falls when the target includes M2 or more distal branches, while specificity, where reported, stays above 90\%~\cite{liu2026anatomy,sriwastwa2025performance}.
+
+\begin{booktable}{occlusion-target}{Automated detection of occlusions by target location (\CI{} in parentheses). Luijten \etal{}: occlusions located correctly. Liu \etal{}: certainty of evidence moderate for the internal carotid artery and M1, very low for M2 and M3.}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}LLLL@{}}
+    \toprule
+    \textbf{Study and series} & \textbf{Target} & \textbf{Sensitivity} & \textbf{Specificity}\\
+    \midrule
+    Matsoukas \etal{}~\cite{matsoukas2023ai} & Carotid terminus and M1 & 93.8\% & 91.1\%\\\addlinespace
+     & With M2 & 74.6\% & 91.1\%\\
+    \midrule
+    Luijten \etal{}~\cite{luijten2022diagnostic}, MR CLEAN & M2 & 72\% (113 of 158) & –\\\addlinespace
+    Luijten \etal{}~\cite{luijten2022diagnostic}, PRESTO & M2 & 49\% (32 of 65) & –\\
+    \midrule
+    Liu \etal{}~\cite{liu2026anatomy} & Internal carotid artery and M1 & 91.6\% & 92.7\%\\\addlinespace
+     & M2 and M3 & 52.7\% & 94.8\%\\
+    \midrule
+    Sriwastwa \etal{}~\cite{sriwastwa2025performance} & Internal carotid artery and M1 & 91\% (87–94\%) & 93\% (92–94\%)\\\addlinespace
+     & With M2 & 74\% (70–78\%) & 93\% (92–94\%)\\\addlinespace
+     & With medium vessel occlusions & 65\% (61–69\%) & 93\% (92–94\%)\\
+    \bottomrule
+  \end{tabularx}
+\end{booktable}
+
+This matters in practice when the examination and the alert disagree. What a negative result on CT angiography means depends on the vascular site suspected clinically and on the arterial segments included when the system was validated. For M2 and M3, Liu \etal{} estimate that if the probability of an occlusion is 30\% before the scan, a negative software result still leaves it at 17.6\%~\cite{liu2026anatomy}. In more than one patient in six, a negative result would not rule out the occlusion. To study this disagreement, the most informative series also include patients in whom the software raised no alert. If only the alerts are checked, the missed occlusions are never seen~\cite{matsoukas2023ai,luijten2022diagnostic}.
+
+Recognizing a distal occlusion then raises a question about treatment, separate from the diagnostic one. The DISTAL trial analyzed 543 patients with isolated occlusions of medium or small vessels; for M2, nondominant or codominant branches were eligible. The outcome was disability at 90 days on the modified Rankin scale (mRS), from 0 (no symptoms) to 6 (death). A shift analysis compares the whole distribution of scores and sums it up in a common odds ratio (OR), which is 1 if the arms do not differ. Between endovascular plus medical therapy and medical therapy alone, the common OR was 0.90 (\CI{} 0.67–1.22; p~=~0.50), an interval that includes 1. It follows that counting the additional M2 occlusions the software detects, and measuring the benefit of thrombectomy in those patients, require different denominators and different study designs~\cite{psychogios2025endovascular}.
+
+\section{The software and the reader}
+
+Does showing the target on the screen change how the reader interprets the scan? Like Park \etal{} and Hu \etal{} for aneurysms, Kim \etal{} kept the two levels of evaluation apart, in a multicenter study of 595 patients with ischemic stroke, 275 of whom had a large vessel occlusion. To compare assisted with conventional reading, four residents from specialties involved in stroke care interpreted the scans in two sessions, four or five weeks apart. The gap made it less likely that remembering a scan would influence the second reading~\cite{kim2025automated}.
+
+With the software's support, the readers' mean sensitivity rose from 87.81\% to 91.82\%, an estimated difference of 4.00 percentage points (\CI{} 2.17–5.84). For isolated M2 occlusions alone, the software on its own reached a sensitivity of 69.2\% (\CI{} 57.8–79.2\%). The first figure measures what assistance adds to the reading; the second describes how one version of the model performs at one anatomical site. All the patients had confirmed strokes, and 46.2\% of the scans showed a large vessel occlusion. In a pathway for suspected stroke the target is less common and, as with hemorrhage, the PPV of the alerts would be lower. In \cref{fig:kim2025automated} the mean ROC curve for assisted reading is the higher one~\cite{kim2025automated}.
+
+\figsource{\reproduced{Kim \etal{}}{1}{kim2025automated}{\CCBYNC}}
+\begin{bookfigure}{kim2025automated}{Mean ROC curves of the readers for detecting large vessel occlusion, with and without assistance from the software.}
+  \includegraphics[width=\linewidth,height=.5\textheight,keepaspectratio]{reproduced/kim2025automated}
+\end{bookfigure}
+
+With even less experienced readers, the same design also shows the downside of assistance. Zheng \etal{} had 30 first-year radiology residents read 160 CT angiograms of the head and neck, 100 abnormal and 60 normal, twice: once unaided and once with a commercial deep learning assistant, at least six weeks apart and in random order. The reference was the consensus of two expert radiologists blinded to the readings and to the software~\cite{zheng2026ai}. With the assistant, sensitivity per lesion rose from 73.4\% to 87.1\% and the AUC from 0.81 to 0.90, while specificity per scan did not change (84.2\% and 86.6\%)~\cite{zheng2026ai}. For aneurysms of at least 3~mm, sensitivity went from 81.8\% to 94.3\%. For dissections it went from 55.6\% to 74.1\%, still the lowest among the main lesions~\cite{zheng2026ai}. The readers' confidence, on a scale from 1 to 5, also increased in the scans the software got wrong, from 2.31 to 3.55. Residents accepted 38\% of the false positives it flagged, and in 32\% of cases they followed the software when it failed to flag a lesion that was there~\cite{zheng2026ai}. This is automation bias, the tendency of readers to go along with what the machine indicates even when it is wrong. The set was enriched with abnormal scans, and the reading took place in a teaching setting, not during on-call shifts. The authors conclude that use in training should be tailored to the type of lesion and accompanied by explicit teaching against this bias~\cite{zheng2026ai}.
+
+\section{Perfusion and the ischemic core}
+
+Once the occlusion is documented, the question moves from the vessel to the tissue. CT perfusion reconstructs the transit of contrast and allows volumes to be estimated from hemodynamic thresholds. The difference between the hypoperfused volume and the volume attributed to the ischemic core expresses a mismatch between two estimates. What those milliliters mean depends on how the images were processed, when they were acquired, and in which population the criterion was studied. Automated processing based on thresholds should be kept distinct here from the learning systems used to recognize occlusions.
+
+In DEFUSE 3, Albers \etal{} enrolled patients with a proximal anterior circulation occlusion between 6 and 16 hours after they were last known to be well. Selection by CT or MRI set three conditions: an estimated core below 70~mL, a ratio of hypoperfused volume to core of at least 1.8, and a difference of at least 15~mL. Of the 182 participants, 92 were assigned to thrombectomy plus medical therapy and 90 to medical therapy alone. At 90 days endovascular treatment shifted the mRS distribution toward better outcomes, with a common OR of 2.77 (\CI{} 1.63–4.70). Functional independence, mRS 0–2, was reached by 45\% of treated patients and 17\% of controls~\cite{albers2018thrombectomy}.
+
+Both arms had passed the same imaging selection. Randomization therefore allows the difference to be attributed to treatment, within the population selected. Estimating the effect of the selection strategy would take a comparison between imaging strategies. The distinction becomes decisive when an enrollment threshold is carried over into a program that proposes eligibility automatically. \Cref{fig:mismatch} sets one patient's volumes against these criteria, which looked for a large hypoperfused region around a small core~\cite{albers2018thrombectomy}.
+
+\figsource{\fromdata{Albers \etal~\cite{albers2018thrombectomy}}}
+\begin{bookfigure}{mismatch}{The mismatch DEFUSE 3 looked for, in one patient. A large hypoperfused region surrounds a small estimated core, with both volumes taken from CT perfusion maps processed with RAPID. The table compares the patient's values with the trial's imaging criteria.}\resizebox{\linewidth}{!}{\input{figures/fig-mismatch}}\end{bookfigure}
+
+SELECT2 explored a different population: 352 patients with an ASPECTS of 3 to 5 or an ischemic core of at least 50~mL. The generalized OR for a better functional outcome at 90 days with thrombectomy was 1.51 (\CI{} 1.20–1.89). The two trials define different populations and report different effect estimates. Read together, they show why a threshold built into software should remain traceable to the protocol it came from, and to its date~\cite{albers2018thrombectomy,sarraj2023trial}.
+
+A threshold is also applied by a program, and different programs do not return the same volume. On perfusion scans from 35 patients in the MR CLEAN trial, Koopman \etal{} obtained a median core of 11~mL with RAPID, 41~mL with syngo.via at its default settings, and 50~mL with IntelliSpace Portal. RAPID was the comparator, and the final infarct played no part. The study therefore measures how far the programs diverge from one another and cannot say which comes closest to the tissue lost~\cite{koopman2019comparison}.
+
+Muehlen \etal{} did take the final infarct as the reference, in 39 patients without reperfusion after thrombectomy, whose hypoperfused tissue tended to infarct. The three programs were not the same as before, with Brainomix in place of IntelliSpace Portal. RAPID's hypoperfused volume correlated best with the final infarct (r~=~0.78), but the limits of agreement were very wide for all three. \Cref{fig:muehlen2022prognostic} compares the three maps from a single acquisition~\cite{muehlen2022prognostic}.
+
+\figsource{\reproduced{Muehlen \etal{}}{3}{muehlen2022prognostic}{\CCBY}}
+\begin{bookfigure}{muehlen2022prognostic}{One patient with a right M1 occlusion, processed by three perfusion programs. (A)~RAPID. (B)~Brainomix. (C)~syngo.via.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/muehlen2022prognostic}
+\end{bookfigure}
+
+Even with a single program, the estimate depends on when the measurement is made. The threshold of relative cerebral blood flow below 30\% identifies voxels where flow is markedly reduced compared with reference tissue. In the first hours, what becomes of those voxels also depends on how long hypoperfusion lasts and when reperfusion occurs. \Cref{fig:ghostcore} sets the estimate at admission against the infarct at follow-up, and shows how long the occluded vessel took to reopen in between~\cite{martins2018ghost}.
+
+\figsource{\fromdata{Martins \etal~\cite{martins2018ghost} and Ballout \etal~\cite{ballout2023ghost}}}
+\begin{bookfigure}{ghostcore}{Ghost infarct core. (A)~Among 123 patients treated with thrombectomy, those whose core had been overestimated by more than 10~mL had recanalized earlier. Circles are schematic and not to scale. (B)~Frequency of overestimation across studies with perfusion imaging within 6 hours.}\resizebox{\linewidth}{!}{\input{figures/fig-ghostcore}}\end{bookfigure}
+
+Martins \etal{} studied retrospectively 123 patients who underwent thrombectomy and had a baseline ASPECTS ≥6. In 20 of them (16\%) the initial estimate exceeded the infarct volume at follow-up by more than 10~mL, the criterion adopted for what is called a ghost infarct core. In this group the median time to recanalization was 150 minutes, compared with 255 in the other patients. The 16\% refers to a selected, treated cohort. Because the reference image is acquired after the procedure, the difference observed includes both the uncertainty of the threshold and the biological evolution of the tissue~\cite{martins2018ghost}.
+
+That 16\% is one point in a wide range. Across the 8 studies with perfusion within 6 hours gathered by Ballout \etal{}, the core was overestimated in 6\% to 58.4\% of patients, more often with early imaging and poor collaterals~\cite{ballout2023ghost}. A core estimated in the first hours is thus a hypothesis about what will happen to the tissue, and rapid reperfusion can prove it wrong.
+
+\section{From the alert to the angiography suite}
+
+Once an occlusion is recognized, how useful the alert is depends on who receives it and which step it can bring forward. In Houston, Martinez-Gutierrez \etal{} introduced a platform at four centers that combined CT angiography analysis with secure group messaging. The order in which the centers were activated was randomized. \Cref{fig:martinezgutierrez2023automated} shows how patients were distributed before and after the platform arrived, and how the length of exposure differed among the four hospitals~\cite{martinezgutierrez2023automated}.
+
+\figsource{\reproduced{Martinez-Gutierrez \etal{}}{2}{martinezgutierrez2023automated}{\CCBY}}
+\begin{bookfigure}{martinezgutierrez2023automated}{Stepped introduction of the platform. (A)~Number of patients by center and period. (B)~Days before and after activation. Darker cells indicate exposure.}
+  \includegraphics[width=\linewidth,height=.5\textheight,keepaspectratio]{reproduced/martinezgutierrez2023automated}
+\end{bookfigure}
+
+Among the 243 patients treated with thrombectomy who were included in the analysis, the time from arrival to arterial puncture shortened by 11.2 minutes in the mixed model (\CI{} −18.2 to −4.2), and the time from CT to the start of the procedure by 9.8 minutes (−16.9 to −2.6). For the time from arrival to the thrombolytic bolus, the difference of −3.5 minutes had an interval that included zero (−9.1 to +2.2), so the gain concerned the steps leading to the angiography suite. For functional independence at 90 days, an exploratory outcome, the adjusted OR was 1.30 (\CI{} 0.42–4.00), too imprecise an estimate for conclusions about clinical outcome. The time saved belongs to the reading and communication system as a whole~\cite{martinezgutierrez2023automated}.
+
+Which part of the system produced the gain? Ebirim \etal{} looked into this in 101 patients from the same trial. Each additional comment in the messaging channel was associated with 2.6 fewer minutes between arrival and puncture (\CI{} −5.09 to −0.13), while the number of users showed no such association. In this post hoc analysis, which lacks the protection of randomization, the gain followed the use of the channel more than its availability~\cite{ebirim2026workflow}.
+
+In the meta-analysis by Dantas \etal{}, with 9 studies, most of them before–after, and 1,270 patients, the time from arrival to puncture fell by 20.55 minutes (\CI{} −36.69 to −4.42). This is almost twice the reduction in the randomized trial, though the intervals largely overlap. In a before–after comparison, any organizational improvement made in the same period is added to the effect attributed to the software~\cite{dantas2025detection}.
+
+A center that performs thrombectomy can shorten an interval within its own walls. In a network that transfers patients between hospitals, the first effect might instead be on access to the procedure. Nagaratnam \etal{} examined admissions for ischemic stroke at 107 English hospitals between 2019 and 2023. In the 26 hospitals where the platform was introduced systematically, the use of thrombectomy grew more than at the other centers (interaction OR 1.24; \CI{} 1.08–1.43). The comparison accounts for the growth seen elsewhere over the same period, but the hospitals were not assigned to the platform at random. Transfer capacity, staffing, and local organization may have contributed to the result~\cite{nagaratnam2025artificial}.
+
+In such a network, one also wants to know whether the alert brings forward the decision to transfer. Olive-Gadea \etal{} studied two telestroke centers that sent patients to a single thrombectomy center. They compared two consecutive cohorts of about 15 months each, before and after the introduction of an algorithm for large vessel occlusion on noncontrast CT and CT angiography. The earlier cohort came from a prospective registry, reviewed retrospectively, and the decision stayed with the remote vascular neurologist~\cite{olivegadea2026catalyze}. In the 265 patients transferred, the time from arrival to the transfer request, the primary outcome, did not change (adjusted median difference −2.40 minutes; \CI{} −6.16 to 4.48). The time from arrival to arterial puncture did shorten, by 31.28 minutes (\CI{} −60.89 to −13.74). Meanwhile, the use of CT angiography at the referring centers rose from 28\% to 81\%, and repeat imaging at the receiving center fell from 79\% to 42\%. The gain seems to come from the imaging pathway more than from the alert itself. The prediction based on noncontrast CT alone had a PPV of 66\% for endovascular treatment, which means that among transferred patients with a high-probability prediction about one in three did not reach the procedure. As with the before–after studies collected by Dantas \etal{}, the nonrandomized design cannot separate the effect of the software from organizational changes in the same period~\cite{dantas2025detection}.
+
+That leaves cost. In an English analysis by Westwood \etal{}, the software added 0.003 quality-adjusted life years (QALYs) per patient, little more than one day in full health, at a cost of £8.61. There were no studies of the software in its intended use, so the model relied on expert judgment, and the two figures reflect assumptions more than measured effects~\cite{westwood2024software}.
+
+\section{Decision support}
+
+In China, the GOLDEN BRIDGE II trial evaluated an intervention that went further than an alert, combining image analysis, classification of the cause of stroke, and treatment recommendations. \Cref{fig:zhang2026effect} shows where these components fitted in~\cite{zhang2026effect}.
+
+\figsource{\reproduced{Zhang \etal{}}{1}{zhang2026effect}{\CCBYNC}}
+\begin{bookfigure}{zhang2026effect}{Workflow of the decision support system in the GOLDEN BRIDGE II trial, from enrollment to discharge.}
+  \includegraphics[width=\linewidth,height=.55\textheight,keepaspectratio]{reproduced/zhang2026effect}
+\end{bookfigure}
+
+At three months, new vascular events had occurred in 320 of the 11,054 patients in the intervention group (2.9\%) and in 416 of the 10,549 controls (3.9\%). The crude difference is about one percentage point. The adjusted hazard ratio (HR), which takes time to event into account, was 0.74 (\CI{} 0.58–0.93). Randomization supports a causal interpretation for the integrated care pathway. Attributing the benefit to one of its three components would need a dedicated comparison~\cite{zhang2026effect}.
+
+The same trial shows how much the choice of outcome matters. New vascular events fell, but for disability at three months (mRS 3–6) the adjusted OR was 1.14 (\CI{} 0.90–1.44). Recurrence and disability capture different dimensions of the course, and disability also includes the consequences of the index stroke. A protocol to evaluate AI in secondary prevention must therefore specify in advance which event it aims to prevent, over what time horizon, and how its occurrence will be ascertained~\cite{zhang2026effect}. \Cref{tab:implementation} puts the designs and outcomes of the four implementation studies side by side.
+
+\begin{booktable}{implementation}{Four estimates from implementation studies and the different outcomes they allow us to assess. OR, odds ratio. HR, hazard ratio. In the English comparison, the interaction estimates how much the change over time differs between the two groups of hospitals.}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}LLL@{}}
+    \toprule
+    \textbf{Study and population} & \textbf{Comparison and outcome} & \textbf{Published estimate (\CI{})}\\
+    \midrule
+    Houston~\cite{martinezgutierrez2023automated}\newline 4 centers, 243 treated patients & Stepped activation. Time from arrival to puncture & Difference −11.2~min (−18.2 to −4.2)\\\addlinespace
+    Meta-analysis~\cite{dantas2025detection}\newline 9 studies, 1,270 patients & Mostly before–after studies. Time from arrival to puncture & Difference −20.55~min (−36.69 to −4.42)\\\addlinespace
+    England~\cite{nagaratnam2025artificial}\newline 107 hospitals, 26 with systematic adoption & Observational study. Use of thrombectomy & Interaction OR, center × period, 1.24 (1.08–1.43)\\\addlinespace
+    GOLDEN BRIDGE II~\cite{zhang2026effect}\newline 77 hospitals, 21,603 patients & Randomization by hospital. New vascular events at 3 months & Adjusted HR 0.74 (0.58–0.93)\\
+    \bottomrule
+  \end{tabularx}
+\end{booktable}
+
+Yan \etal{} brought a multimodal language model into the acute stroke pathway and organized it like a team. Separate agents handled triage, the time window, the reading of CT, CT angiography, and perfusion, the contraindications, and the final recommendation, and the system retrieved knowledge from evidence sources (retrieval-augmented generation)~\cite{yan2026multi}. It was evaluated retrospectively on 1,658 consecutive cases of suspected ischemic stroke from two centers. The accuracy of the treatment recommendation went from 0.636 with a single request to the model to 0.755 with coordination among agents and 0.785 with knowledge retrieval~\cite{yan2026multi}. The most telling result, however, concerns the agent that read the images. For intracranial hemorrhage on noncontrast CT its sensitivity was 0.490, with a specificity of 0.999, against the 94.5\% estimated for dedicated algorithms in the meta-analysis by Alexopoulos \etal{}~\cite{alexopoulos2026diagnostic,yan2026multi}. For large vessel occlusion on CT angiography the values were 0.883 and 0.851~\cite{yan2026multi}. A system that misses one hemorrhage in two cannot, on its own, be let near the decision on thrombolysis. And agreement on the final recommendation, measured after the fact, says little about what would happen to patients. For a simpler system, the GOLDEN BRIDGE II trial has answered that question~\cite{zhang2026effect}.
+
+\section{Prognosis}
+
+In prognosis, a model can be compared directly with established clinical scores. In 2,604 Korean patients, Heo \etal{} obtained an AUC of 0.888 for the outcome at three months with a deep neural network, against 0.839 for the Acute Stroke Registry and Analysis of Lausanne (ASTRAL) score. When the models were given only the six ASTRAL variables, the difference disappeared. The advantage came from the number of variables, not from the algorithm~\cite{heo2019machine}.
+
+For hemorrhagic transformation, bleeding into the infarcted tissue, Wang \etal{} gathered 83 studies and 88,197 patients. The pooled c-index, equivalent to the AUC for a binary outcome, was 0.832 (\CI{} 0.814–0.849), a value the authors consider not yet satisfactory~\cite{wang2025early}. There is still no prospective evidence that any of these models changes the decision to treat.
+
+A systematic review by Jiang \etal{} covered 56 studies, published between 2021 and 2025, on AI models applied to CT along the whole thrombectomy pathway, from recognizing the occlusion to prognosis~\cite{jiang2026systematic}. Fifty-five studies were retrospective and only one was prospective; just 11 (19.6\%) had an external validation. For functional outcome at three months, defined as a modified Rankin score of 0 to 2, the median AUC of the 22 studies was 0.810, with values between 0.62 and 0.949. For hemorrhagic transformation, in 5 studies, the median was 0.898~\cite{jiang2026systematic}. Results are reported as medians, without a pooled estimate. According to the QUADAS-2 assessment, bias came mainly from retrospective patient selection and from data leakage, that is, contamination between training and test data~\cite{jiang2026systematic}. Where studies explained their predictions, the most consistent predictors of a favorable outcome were the NIHSS score on admission and age, variables the guidelines already use to select patients~\cite{jiang2026systematic}. The study by Heo \etal{} taught the same lesson: the gain over clinical scores comes from the data, not from the algorithm~\cite{heo2019machine}.
+
+\section{Etiology and occult atrial fibrillation}
+
+The search for the cause, which GOLDEN BRIDGE II partly entrusted to the system, works on a different time scale. When the reperfusion phase is over, it may still be uncertain whether an infarct was embolic and, in particular, whether paroxysmal atrial fibrillation played a part. How long the patient is monitored then becomes part of how the outcome is defined. An electrocardiogram in sinus rhythm and an implantable monitor that documents an episode months later report on phenomena observed at different times.
+
+Choi \etal{} studied this problem in 352 patients with embolic stroke of undetermined source, followed at four hospitals with an implantable cardiac monitor for a median of 25.1 months. The model analyzed the baseline electrocardiogram in sinus rhythm. For identifying the patients in whom the monitor would document episodes of atrial fibrillation lasting at least one hour, the AUC was 0.806 with the electrocardiographic signal alone and 0.880 once clinical data were added~\cite{choi2024artificial}. Jeon \etal{} obtained 0.827 in an external cohort of 221 patients, better than three clinical scores for arrhythmia risk~\cite{jeon2023identifying}. In both studies the outcome was later documentation of the arrhythmia. Attributing the index stroke to it requires a further etiological assessment.
+
+For a service that wants to use such a score to choose who should be monitored, discrimination is only part of the problem. Two thresholds applied to one score rank patients in the same way but can lead to very different numbers of implants and of episodes identified. Quantifying the yield of the strategy would mean comparing, in the intended population, the number of arrhythmias documented per device implanted, the duration of monitoring, and the treatment decisions that follow~\cite{choi2024artificial}.
+
+Holmes \etal{} turned the question toward ruling the arrhythmia out. In 863 patients with stroke and prolonged monitoring, 9.8\% of whom had the arrhythmia, a threshold of 0.24 gave a negative predictive value (NPV) of 94.2\% (\CI{} 92.2–95.9\%). This is the probability that a patient classified as negative does not have the arrhythmia, which is how the yield looks to someone who might avoid monitoring. At a higher prevalence, the same threshold would rule it out less safely~\cite{holmes2025artificial}.
+
+Ryu \etal{} left the electrocardiogram aside and looked for the same signal in the image of the infarct, in a prospective diagnostic accuracy study at nine Korean centers~\cite{ryu2026deep}. A commercial convolutional network classified the diffusion-weighted imaging (DWI) sequence alone, in 617 consecutive patients, into four modified TOAST categories and derived from it a continuous probability of cardioembolism. The reference was the cause assigned by the experts at each center once the full diagnostic workup was complete. Overall agreement was 75.7\% (κ 0.643; \CI{} 0.594–0.691), comparable to agreement between observers with the TOAST classification, which according to the authors rarely exceeds 0.6. In the 426 patients without known atrial fibrillation, the probability of cardioembolism predicted a newly diagnosed arrhythmia with an AUC of 0.722 (0.634–0.806)~\cite{ryu2026deep}.
+
+In terms useful to those who organize monitoring, the arrhythmia was found in 17.1\% of patients in the highest-risk quintile, about one in every six monitored, against 4.9\%, one in twenty, in the other quintiles~\cite{ryu2026deep}. Choosing whom to monitor requires data of this kind~\cite{choi2024artificial}. Discrimination, however, is lower than the values reported for the electrocardiographic models, in different populations~\cite{choi2024artificial,jeon2023identifying}. The abstract does not report the duration or type of monitoring, and the authors themselves present the result as exploratory, to be confirmed before clinical use.
+
+\section{White matter hyperintensities}
+
+After the acute phase, images acquired years apart pose a different problem from that of the urgent alert. In small vessel disease, segmenting white matter hyperintensities on FLAIR sequences makes it possible to describe where the lesions are and how much volume they occupy. If the aim is to follow progression, we need to know how precisely the method finds the same margins again and whether it recognizes a small new lesion. Good average agreement on volume leaves both questions open.
+
+The STandards for ReportIng Vascular changes on nEuroimaging (STRIVE), updated in 2023 by Duering \etal{}, give quantitative biomarkers and machine learning a role as intermediate outcomes in trials and, in the future, in clinical practice~\cite{duering2023neuroimaging}.
+
+In practice, lesion load is still described with visual scales such as the Fazekas scale (\cref{fig:titovs2026quantifying}), the benchmark that an automated measurement would have to beat. In 41 patients with memory problems, Titovs \etal{} found similar correlations with the Montreal Cognitive Assessment (MoCA) for automated volume (−0.392) and for Fazekas grade (−0.325). Without a formal comparison, and with so small a sample, volume does not prove superior to the scale~\cite{titovs2026quantifying}.
+
+\figsource{\reproduced{Titovs \etal{}}{1}{titovs2026quantifying}{\CCBY}}
+\begin{bookfigure}{titovs2026quantifying}{Grades 1, 2, and 3 of the Fazekas scale for periventricular white matter hyperintensities, on axial FLAIR slices.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/titovs2026quantifying}
+\end{bookfigure}
+
+Kuijf \etal{} compared segmentation methods on a test set of 110 images acquired with five scanners. The method ranked first overall achieved a mean Dice coefficient of 0.80 (\CI{} 0.78–0.82) and a sensitivity per lesion of 84\% (\CI{} 82–86\%). Dice, already met with the hematoma, quantifies the spatial overlap between two segmentations, so a large confluent lesion outlined correctly contributes more to it than a small punctate one. Sensitivity calculated by lesion gives every focus the same weight~\cite{kuijf2019standardized}.
+
+The invented example in \cref{fig:segmentation-metrics} shows how the unit of count affects a comparison between methods and their manual reference. In an automated segmentation, a FLAIR focus may merge with the hyperintense tissue next to it. Total volume then stays much the same, while the number of lesions changes. A shift of a few voxels along the margin of a large lesion does the opposite, altering the volume and leaving the count as it was. Which of the two errors matters more depends on whether the interest lies in incident lesions or in total load~\cite{kuijf2019standardized}.
+
+\figsource{\original[The example is invented; volumes, counts, and Dice coefficients are computed from the squares shown.]}
+\begin{bookfigure}{segmentation-metrics}{Why volume overlap and lesion count can disagree. Blue, squares shared with the reference; amber, added; red, missed. (A)~Manual reference. (B)~Joining a small lesion to a large one barely changes the volume but lowers the count. (C)~A margin drawn too wide changes the volume and leaves the count intact. (D)~Missing two of four lesions costs little in Dice.}\resizebox{\linewidth}{!}{\input{figures/fig-segmentation-metrics}}\end{bookfigure}
+
+\section{Reproducibility and smaller markers}
+
+In a longitudinal study, the choice between total volume and lesion count should follow the biological hypothesis. If the question is how much total lesion load has increased, what matters is how reproducible the difference in volume is. If it is whether new lesions are linked to a cognitive change, their location matters too. Both questions need repeated acquisitions that quantify measurement error, especially if the scanner changes between two visits. The cross-sectional performance in the comparison by Kuijf \etal{} offers a reference from which to build this check~\cite{kuijf2019standardized}.
+
+Guo \etal{} isolated technical variability by scanning six people with a previous stroke repeatedly on four scanners within twelve hours. With three-dimensional FLAIR repeated on the same scanner, the coefficients of variation for volume, that is, the standard deviation of the repeated measurements relative to their mean, were between 2.69\% and 2.97\%. Between two-dimensional and three-dimensional acquisitions they ranged from 15.62\% to 29.33\%. These values describe the combinations of scanners and protocols examined in a small sample. They show how much of an observed change may depend on the way the data were acquired~\cite{guo2019intra}.
+
+Gesierich \etal{} ran this check on a new tool. They tested repeatability in 42 people, reproducibility in 20 on four scanners (\cref{fig:gesierich2025technical}), and sensitivity to change over two years in 126 patients with cerebral autosomal dominant arteriopathy with subcortical infarcts and leukoencephalopathy (CADASIL). To detect a 30\% effect with 80\% power, a trial would have needed 161 patients per arm with the most precise tool, 41\% fewer than the 274 required by one of the comparison algorithms~\cite{gesierich2025technical}. The study documents an advantage in precision, not in predicting clinical outcomes.
+
+\figsource{\reproduced{Gesierich \etal{}}{2}{gesierich2025technical}{\CCBYNCND}[Unmodified]}
+\begin{bookfigure}{gesierich2025technical}{Bland–Altman plots of white matter hyperintensity volume between repeated acquisitions (A) on the same scanner and (B) on different scanners.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/gesierich2025technical}
+\end{bookfigure}
+
+Hyperintensities, however, are the easiest marker to segment. In the VALDO challenge, described by Sudre \etal{}, 12 teams competed on the smaller markers illustrated in \cref{fig:sudre2024where}. On the F1 score, which combines sensitivity and PPV per lesion, the best median result was 68.42\% for microbleeds and 28.57\% for lacunes, which human readers detected better. For these markers, automated measurement is not yet reliable in the individual patient~\cite{sudre2024where}.
+
+\figsource{\reproduced{Sudre \etal{}}{1}{sudre2024where}{\CCBYSA}[Image from the arXiv preprint 2208.07167]}
+\begin{bookfigure}{sudre2024where}{Annotated examples of the three markers in the VALDO challenge. From left to right, enlarged perivascular space (EPVS), microbleed, and lacune.}
+  \includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{reproduced/sudre2024where}
+\end{bookfigure}
+
+\section{Summary}
+
+From single studies to meta-analyses, sensitivity falls on distal branches and the core varies between programs. A few questions are enough to read these results. A model on its own and a physician who uses it give different results, and how much the assisted reader gains depends on that reader's experience. The error profile of a scan changes when it is counted by patient, by slice, or by lesion. The frequency of the finding weighs on the PPV, which goes from 85\% in a stroke center to 21\% in teleradiology. Study design decides what can be attributed to what. In DEFUSE 3 it is the effect of the treatment, not that of the selection criterion, and in GOLDEN BRIDGE II the benefit of the integrated pathway. The before–after comparisons, which nearly double the time gained in Houston, establish no certain cause. A model that beats a clinical score may owe its advantage to the number of variables more than to the algorithm.
+
+In acute stroke, the measurement that guides the decision may be the site of an occlusion or the time to the angiography suite. In small vessel disease it may be a difference of a few milliliters between two scans years apart. In both settings, the clinical contribution of AI can be assessed when the population, the reference, and the resulting decision are explicit. Only then is it possible to check whether a finding that is more reproducible, or available sooner, has changed the course of the disease.

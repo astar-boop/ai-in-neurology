@@ -1,0 +1,29 @@
+% !TeX program = lualatex
+\documentclass[
+  fontsize=10.5pt, paper=170mm:240mm, DIV=11, BCOR=0mm,
+  twoside=semi, open=any, headings=normal, parskip=false,
+  toc=bibliography, numbers=noenddot, captions=tableheading
+]{scrbook}
+\input{preamble}
+
+\begin{document}
+\frontmatter
+\input{frontmatter/title}
+\input{frontmatter/preface}
+\tableofcontents
+
+\mainmatter
+\input{chapters/01-what-is-ai}
+\input{chapters/02-introduction}
+\input{chapters/03-cerebrovascular}
+\input{chapters/04-epilepsy}
+\input{chapters/05-dementia}
+\input{chapters/06-movement-disorders}
+\input{chapters/07-multiple-sclerosis}
+\input{chapters/08-neuromuscular}
+\input{chapters/09-headache}
+
+\backmatter
+\input{backmatter/glossary}
+\printbibliography[title={References}]
+\end{document}

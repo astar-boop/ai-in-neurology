@@ -1,0 +1,22 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Lesion, symptom, and course}
+
+Two patients with multiple sclerosis may have a similar lesion load on MRI, yet one walks unaided and the other needs support. A transient language disturbance may be a transient ischemic attack, a focal seizure, or a migraine aura. Lesion, symptom, and course overlap only in part. Much of neurological reasoning consists of keeping the three apart and working out which one explains what the patient presents with, and which is changing over time.
+
+\section{Images, signals, and sensors}
+
+Each of the three leaves its mark in different data. Imaging shows where the damage is, the electroencephalogram (EEG) shows what happens over a span of seconds, and a wearable sensor shows how the patient moves outside the clinic. Genetic data, clinical notes, and patient-reported measures add to these~\cite{voigtlaender2024artificial,bosel2025ai}. Such data are often incomplete, unstructured, unlabeled, and collected at different times~\cite{voigtlaender2024artificial}, and a model that combines them inherits the limitations of each. Every estimate has to be read together with what it counts: patients, seizures, or lesions.
+
+From large amounts of such data, AI models estimate the answer to a specific clinical question~\cite{voigtlaender2024artificial}. Deep learning models work directly on images and signals~\cite{voigtlaender2024artificial,bosel2025ai}.
+
+\section{From lesion to course}
+
+The uses of AI in neurology can be sorted along the same three lines. Software that reads images deals with the lesion. In acute stroke, some of it is already authorized by the US Food and Drug Administration~\cite{bosel2025ai}, and in focal epilepsy a model can search the MRI for lesions that were missed on visual assessment~\cite{bosel2025ai}. Models that read the EEG, or data from sensors and video, deal with the symptom: they flag seizures or quantify the motor symptoms of Parkinson's disease~\cite{voigtlaender2024artificial,bosel2025ai}. The course is the domain of repeated measurements, such as the automated analysis of lesion activity when multiple sclerosis is monitored with MRI, and of risk estimates like those studied for dementia~\cite{voigtlaender2024artificial}.
+
+\section{What to ask of a tool}
+
+Authorization does not tell us how a piece of software will perform in another hospital. The first thing to find out is where and on which patients it was developed, because a model reflects that place and that population and may do worse elsewhere~\cite{bosel2025ai}. The next is whether it has been externally validated, on data from other institutions, and above all how well it discriminates, that is, how well it separates people who will have the event from those who will not. Ideally this testing is prospective and multicenter. Most of the available studies are retrospective, and many come from a single center~\cite{bosel2025ai}. It also matters who is represented. If some groups of patients are rare in the data, or if the data carry distortions already present in society, the model can inherit those distortions and amplify them~\cite{bosel2025ai}.
+
+An accurate model does not necessarily make the expert who uses it more accurate. The explanations that come with a result, and the chance to interact with the software, can lead people to trust it more than they should~\cite{voigtlaender2024artificial}. The result is still a piece of data to interpret, and the neurologist decides whether and how to use it~\cite{bosel2025ai}. A tool proves its worth in the patients who live with the consequences of the decisions it changes. The chapters that follow put these questions to the studies, starting with cerebrovascular disease.

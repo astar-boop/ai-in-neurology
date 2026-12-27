@@ -1,0 +1,72 @@
+% Original TikZ figure: six types of model.
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=1mm,y=1mm,
+  panel/.style={draw=bookgray!55,line width=.5pt,rounded corners=1.5mm},
+  ax/.style={line width=.6pt,bookgray},
+  ar/.style={-{Stealth[length=1.6mm]},line width=.6pt,bookgray},
+  u/.style={circle,draw=bookblue,fill=bookblue!10,line width=.6pt,minimum size=5mm,inner sep=0pt}]
+  \newcommand{\panel}[4]{\draw[panel] (#1,#2) rectangle ++(42,36);
+    \node[anchor=north west,font=\sffamily\bfseries\small] at (#1+.6,#2+35.6) {#3};
+    \node[anchor=north,font=\sffamily\footnotesize] at (#1+22,#2+35.2) {#4};}
+  % A logistic regression
+  \panel{0}{39}{A}{Logistic regression}
+  \begin{scope}[shift={(7,45)}]
+    \draw[ax] (0,22) -- (0,0) -- (30,0);
+    \draw[bookblue,line width=1pt] plot[domain=0:30,samples=60] (\x,{1+18/(1+exp(-(\x-15)/2.6))});
+    \foreach \x in {2,5,8,10.5,14} \fill[bookteal] (\x,1.2) circle (.9);
+    \foreach \x in {13,18,21,24.5,28} \fill[bookred] (\x,18.8) circle (.9);
+    \node[anchor=east,bookgray] at (-.3,1.2) {0}; \node[anchor=east,bookgray] at (-.3,18.8) {1};
+    \node[bookgray] at (15,-3) {weighted sum};
+  \end{scope}
+  % B random forest
+  \panel{45}{39}{B}{Random forest}
+  \foreach \s/\c in {53/bookteal,66/bookteal,79/bookred}{
+    \begin{scope}[shift={(\s,65)}]
+      \draw[ax] (0,0)--(-3,-5) (0,0)--(3,-5) (-3,-5)--(-4.7,-10) (-3,-5)--(-1.3,-10) (3,-5)--(1.3,-10) (3,-5)--(4.7,-10);
+      \foreach \p in {(0,0),(-3,-5),(3,-5)} \filldraw[draw=bookgray,fill=white,line width=.5pt] \p circle (1.1);
+      \foreach \p in {(-4.7,-10),(-1.3,-10),(1.3,-10),(4.7,-10)} \filldraw[draw=bookgray,fill=bookgray!15,line width=.5pt] \p circle (1.1);
+      \draw[ar] (0,-12) -- (0,-15.2);
+      \filldraw[draw=\c,fill=\c!30,line width=.6pt] (-1.7,-18.9) rectangle ++(3.4,3.4);
+    \end{scope}}
+  \node[bookgray] at (66,42.5) {majority vote};
+  % C support vector machine
+  \panel{90}{39}{C}{Support vector machine}
+  \begin{scope}[shift={(96,43)}]
+    \draw[ax] (0,24) -- (0,0) -- (31,0);
+    \draw[bookblue,line width=1pt] (4,1.5) -- (28,22);
+    \draw[bookblue,dashed,line width=.6pt] (0.6,5.3) -- (22.2,23.8) (9.2,0.5) -- (30.5,18.7);
+    \foreach \p in {(2.6,7.01),(12,15.06),(4,14),(7,18),(3,20.5),(11,21.5),(8,14.6)} \fill[bookteal] \p circle (.95);
+    \foreach \p in {(13.4,4.09),(23,12.29),(19,4),(25,4.5),(27.5,9.5),(22,7),(16.5,2)} \fill[bookred] \p circle (.95);
+  \end{scope}
+  % D convolutional network
+  \panel{0}{0}{D}{Convolutional network}
+  \begin{scope}[shift={(3,7)}]
+    \draw[bookgray,line width=.4pt,step=2.4] (0,2.4) grid (12,14.4);
+    \foreach \x/\y in {2/3,3/3,2/2,3/2,1/3,2/4} \fill[bookgray!45] (2.4*\x,2.4*\y) rectangle ++(2.4,2.4);
+    \draw[bookred,line width=1pt] (4.8,7.2) rectangle ++(4.8,4.8);
+    \draw[ar] (13,8.6) -- (16.5,8.6);
+    \foreach \i in {0,1,2} \filldraw[draw=bookblue,fill=bookblue!12,line width=.6pt] (17.5+1.6*\i,6.6-1.3*\i) rectangle ++(6,6);
+    \draw[ar] (27.6,8.6) -- (30.4,8.6);
+    \node[u] at (33.4,8.6) {};
+    \node[bookgray] at (6,-.6) {image}; \node[bookgray] at (22,-.6) {filters}; \node[bookgray] at (33.4,-.6) {output};
+  \end{scope}
+  % E recurrent network
+  \panel{45}{0}{E}{Recurrent network}
+  \begin{scope}[shift={(45,0)}]
+    \foreach \x in {9,21,33} {\node[u] (r\x) at (\x,18) {};
+      \draw[ar] (\x,11) -- (\x,15.2); \draw[ar] (r\x.60) arc[start angle=-50,end angle=230,radius=2.1];}
+    \draw[ar] (r9)--(r21); \draw[ar] (r21)--(r33); \draw[ar] (2.5,18)--(r9); \draw[ar] (r33)--(39.8,18);
+    \draw[bookteal,line width=.8pt] [yshift=1.6mm] plot[smooth,tension=.45] coordinates {(3,6)(5,6.4)(6.5,5.4)(8,6.3)(9,8.8)(10,3.8)(11,6.2)(13,5.7)(15,6.5)(17,5.6)(19,6.4)(21,8.9)(22,3.6)(23,6.3)(25,5.8)(27,6.4)(29,5.6)(31,6.3)(33,8.7)(34,3.7)(35,6.1)(37,6.4)(39.5,5.8)};
+    \node[bookgray] at (21,2.2) {signal over time};
+  \end{scope}
+  % F transformer
+  \panel{90}{0}{F}{Transformer}
+  \begin{scope}[shift={(90,0)}]
+    \foreach \x/\w in {5/w1,13/w2,21/w3,29/w4,37/w5} \node[draw=bookblue,fill=bookblue!8,line width=.6pt,rounded corners=.5mm,minimum width=6mm,minimum height=5mm] (\w) at (\x,9) {};
+    \node[draw=bookamber,fill=bookamber!35,line width=.7pt,rounded corners=.5mm,minimum width=6mm,minimum height=5mm] at (29,9) {};
+    \draw[bookamber,line width=1.6pt,-{Stealth[length=1.8mm]}] (w1.north) to[out=65,in=115,looseness=1.1] (w4.north);
+    \draw[bookgray,line width=.4pt,-{Stealth[length=1.5mm]}] (w2.north) to[out=65,in=125] (w4.north);
+    \draw[bookgray,line width=.8pt,-{Stealth[length=1.5mm]}] (w3.north) to[out=65,in=135] (w4.north);
+    \draw[bookgray,line width=.5pt,-{Stealth[length=1.5mm]}] (w5.north) to[out=115,in=50] (w4.north);
+    \node[bookgray] at (21,2.6) {thicker arc: greater weight};
+  \end{scope}
+\end{tikzpicture}
