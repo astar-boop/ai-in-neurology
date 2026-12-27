@@ -1,0 +1,20 @@
+% Original schematic.
+\begin{tikzpicture}[font=\sffamily\scriptsize,st/.style={font=\sffamily\footnotesize\bfseries,text=bookgray,align=center},q/.style={rounded corners=2pt,align=center,text width=25mm,minimum height=10mm,inner sep=2pt,text=white}]
+  \foreach \x/\n in {0/{Suspicion},30/{MRI},60/{Surgery},90/{Pathology},120/{Follow-up}}{\node[st] at (\x mm,0) {\n};}
+  \draw[-{Latex[length=2.4mm]},line width=1.2pt,bookgray!60] (-13mm,-4.5mm) -- (134mm,-4.5mm);
+  \foreach \x in {0,30,60,90,120}{\fill[bookgray] (\x mm,-4.5mm) circle[radius=1.1mm];}
+  \node[q,fill=bookamber] at (0,-13mm) {Blood test:\\who needs a scan?};
+  \node[q,fill=bookblue] at (30mm,-13mm) {Where are the borders?};
+  \node[q,fill=bookblue] at (30mm,-25mm) {Any metastasis overlooked?};
+  \node[q,fill=bookamber] at (30mm,-37mm) {Is \emph{IDH} mutated?};
+  \node[q,fill=bookred] at (30mm,-49mm) {Is \emph{MGMT} methylated?};
+  \node[q,fill=bookblue] at (60mm,-13mm) {What tumor is it?\\(fresh tissue, DNA)};
+  \node[q,fill=bookblue] at (60mm,-25mm) {Is there tumor left at the margin?};
+  \node[q,fill=bookblue] at (60mm,-37mm) {Where is the anatomy on the video?};
+  \node[q,fill=bookblue] at (90mm,-13mm) {Which methylation class?};
+  \node[q,fill=bookamber] at (90mm,-25mm) {Which genes, from the slide?};
+  \node[q,fill=bookblue] at (90mm,-37mm) {Where to aim the radiation?};
+  \node[q,fill=bookamber] at (120mm,-13mm) {Is it growing?};
+  \node[q,fill=bookamber] at (120mm,-25mm) {Tumor or effect of treatment?};
+  \node[q,fill=bookamber] at (120mm,-37mm) {Who will relapse, and when?};
+\end{tikzpicture}

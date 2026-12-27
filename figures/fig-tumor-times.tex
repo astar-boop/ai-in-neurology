@@ -1,0 +1,7 @@
+% Original figure. Values: Hollon 2020 (SRH+CNN <150 s; frozen section 20-30 min), Hollon 2023 (<90 s), Vermeulen 2023 (<90 min), Deacon 2025 (<2 h; 24 h), Patel 2025 (2 days; 20 days). x = log10(minutes).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=92mm,height=82mm,xmin=0,xmax=4.6,ymin=.4,ymax=8.6,ytick=\empty,axis y line=none,axis x line*=bottom,xtick={0,1,1.778,3.158,4.158},xticklabels={1 min,10 min,1 h,1 day,10 days},xmajorgrids,grid style={bookgray!20},clip=false]
+  \foreach \y/\n/\v/\t/\c in {8/{Frozen section}/1.477/{20 to 30 min}/bookblue,7/{Laser microscope and network}/0.398/{under 150 s}/bookblue,6/{DeepGlioma: \emph{IDH}, 1p/19q, \emph{ATRX}}/0.176/{under 90 s}/bookteal,5/{Sturgeon: class of tumor}/1.954/{under 90 min}/bookamber,4/{ROBIN: class of tumor}/2.079/{under 2 h}/bookamber,3/{ROBIN: complete report}/3.158/{24 h}/bookamber,2/{Rapid-CNS$^2$: complete report}/3.459/{2 days on average}/bookamber,1/{Conventional workflow}/4.459/{20 days on average}/bookgray}{
+    \edef\x{\noexpand\fill[\c!88] (axis cs:0,\y-.29) rectangle (axis cs:\v,\y+.29);\noexpand\node[anchor=east] at (axis cs:-.06,\y) {\unexpanded\expandafter{\n}};\noexpand\node[anchor=west,font=\noexpand\sffamily\noexpand\scriptsize] at (axis cs:\v,\y) {\t};}\x}
+\end{axis}
+\end{tikzpicture}

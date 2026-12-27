@@ -1,0 +1,9 @@
+% Original figure. Values: Han 2026 (AUROC internal -> external); Chen 2024 (AUC internal -> external).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=94mm,height=70mm,xmin=.5,xmax=1,ymin=.4,ymax=6.7,ytick=\empty,axis y line=none,axis x line*=bottom,xlabel={AUC},xtick={.5,.6,.7,.8,.9,1},xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill},xmajorgrids,grid style={bookgray!20},clip=false]
+  \foreach \y/\n/\a/\b/\s/\t in {6/{Glioma: \emph{IDH} mutation}/.939/.870/0.94/0.87,5/{Glioma: 1p/19q codeletion}/.955/.885/0.96/0.89,4/{Glioma: \emph{TERT} promoter mutation}/.944/.694/0.94/0.69,3/{Glioma: chromosome 7 gain, 10 loss}/.886/.672/0.89/0.67,2/{Meningioma: WHO grade}/.966/.669/0.97/0.67,1/{Meningioma: Ki-67}/.905/.591/0.91/0.59}{
+    \edef\x{\noexpand\draw[bookgray!45,line width=1.4pt] (axis cs:\a,\y) -- (axis cs:\b,\y);\noexpand\draw[bookgray,line width=1.2pt,fill=white] (axis cs:\a,\y) circle[radius=2.6pt];\noexpand\fill[bookred] (axis cs:\b,\y) circle[radius=2.6pt];\noexpand\node[anchor=east] at (axis cs:.485,\y) {\unexpanded\expandafter{\n}};\noexpand\node[anchor=south,font=\noexpand\sffamily\noexpand\scriptsize,text=bookgray] at (axis cs:\a,\y+.1) {\s};\noexpand\node[anchor=south,font=\noexpand\sffamily\noexpand\scriptsize,text=bookred] at (axis cs:\b,\y+.1) {\t};}\x}
+  \draw[bookgray!50,densely dotted] (axis cs:.12,2.6) -- (axis cs:1,2.6);
+  \node[anchor=south west] at (axis cs:.5,6.75) {\textcolor{bookgray}{\ding{109}} internal test\quad\textcolor{bookred}{\ding{108}} other hospitals};
+\end{axis}
+\end{tikzpicture}

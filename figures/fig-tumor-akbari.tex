@@ -1,0 +1,15 @@
+% Original figure. Values: Akbari 2026 (medians in months; radiation necrosis 47% vs 12%).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=22mm},height=42mm,axis x line*=bottom,axis y line=none,ytick=\empty,ymin=.4,ymax=2.7,xmin=0,xmajorgrids,grid style={bookgray!20},clip=false]
+  \nextgroupplot[width=76mm,xmax=40,xlabel={Months (median)},title={\textbf{A}},title style={at={(0,1.08)},anchor=south west}]
+    \draw[bookgray!45,line width=1.4pt] (axis cs:11.6,2) -- (axis cs:24.4,2) (axis cs:17.7,1) -- (axis cs:35.4,1);
+    \addplot[only marks,mark=square*,mark size=2.8pt,bookamber] coordinates {(11.6,2) (17.7,1)};
+    \addplot[only marks,mark=*,mark size=3pt,bookblue] coordinates {(24.4,2) (35.4,1)};
+    \node[anchor=south] at (axis cs:11.6,2.1) {11.6}; \node[anchor=south] at (axis cs:24.4,2.1) {\textbf{24.4}}; \node[anchor=south] at (axis cs:17.7,1.1) {17.7}; \node[anchor=south] at (axis cs:35.4,1.1) {\textbf{35.4}};
+    \node[anchor=east] at (axis cs:-1,2) {Progression}; \node[anchor=east] at (axis cs:-1,1) {Survival};
+    \node[anchor=north west] at (axis cs:-12,-.55) {\textcolor{bookblue}{\ding{108}} extra dose guided by the model (17)\quad\textcolor{bookamber}{\ding{110}} historical controls (68)};
+  \nextgroupplot[width=56mm,xmax=50,xlabel={Radiation necrosis (\%)},title={\textbf{B}},title style={at={(0,1.08)},anchor=south west}]
+    \fill[bookblue] (axis cs:0,1.72) rectangle (axis cs:47,2.28); \fill[bookamber] (axis cs:0,.72) rectangle (axis cs:12,1.28);
+    \node[anchor=west] at (axis cs:47,2) {\textbf{47}}; \node[anchor=west] at (axis cs:12,1) {12};
+\end{groupplot}
+\end{tikzpicture}

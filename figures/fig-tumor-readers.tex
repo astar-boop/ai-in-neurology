@@ -1,0 +1,11 @@
+% Original figure. Values: Luo X et al, Neuro Oncol 2023, Table 2 (pooled trainees and experienced readers).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=20mm},width=66mm,height=54mm,ybar,ymin=0,symbolic x coords={Trainees,Experienced},xtick=data,enlarge x limits=.55,axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={bookgray!20},/pgf/bar width=9mm,nodes near coords,every node near coord/.append style={font=\sffamily\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2,/pgf/number format/fixed zerofill},yticklabel style={/pgf/number format/fixed}]
+  \nextgroupplot[ymax=2.5,title={\textbf{A}\enspace Metastases overlooked per patient},title style={font=\sffamily\footnotesize},legend style={at={(1.18,-.2)},anchor=north,legend columns=2,draw=none,/tikz/every even column/.append style={column sep=6mm}},legend image code/.code={\fill[#1,draw=none] (0,-.8mm) rectangle (2.6mm,1.6mm);}]
+    \addplot[fill=bookgray!60,draw=none] coordinates {(Trainees,2.14) (Experienced,1.82)}; \addlegendentry{without the program}
+    \addplot[fill=bookblue,draw=none] coordinates {(Trainees,0.39) (Experienced,0.45)}; \addlegendentry{with the program}
+  \nextgroupplot[ymax=.35,ytick={0,.1,.2,.3},title={\textbf{B}\enspace False alarms per patient},title style={font=\sffamily\footnotesize}]
+    \addplot[fill=bookgray!60,draw=none] coordinates {(Trainees,0.12) (Experienced,0.21)};
+    \addplot[fill=bookblue,draw=none] coordinates {(Trainees,0.27) (Experienced,0.20)};
+\end{groupplot}
+\end{tikzpicture}

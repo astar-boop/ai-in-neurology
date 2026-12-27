@@ -1,0 +1,7 @@
+% Original figure. Values: Topff 2025, Yin 2022, Kotecha 2026, Akdemir 2025 (lesion-wise sensitivity, %, with 95% CI where reported).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=92mm,height=74mm,xmin=40,xmax=102,ymin=.4,ymax=7.6,ytick=\empty,axis y line=none,axis x line*=bottom,xlabel={Metastases found (\%)},xtick={40,50,...,100},xmajorgrids,grid style={bookgray!20},clip=false]
+  \foreach \y/\n/\v/\a/\b/\c in {7/{Topff, internal test (458 lesions)}/98.0/96.3/99.0/bookgray,6/{Topff, external test (960)}/97.4/96.2/98.2/bookblue,5/{Yin, prospective, four sets of patients (1,066)}/93.2/91.6/94.7/bookblue,4/{Kotecha, FDA application}/90.0/87.0/94.0/bookgray,3/{Kotecha, open data set}/85.2/83.0/87.4/bookblue,2/{Kotecha, two contrast sequences}/81.4/73.7/89.1/bookblue,1/{Akdemir, radiosurgery patients (236)}/52.1/52.1/52.1/bookred}{
+    \edef\x{\noexpand\draw[\c,line width=1.4pt] (axis cs:\a,\y) -- (axis cs:\b,\y);\noexpand\fill[\c] (axis cs:\v,\y) circle[radius=2.6pt];\noexpand\node[anchor=east] at (axis cs:38,\y) {\n};\noexpand\node[anchor=south,font=\noexpand\sffamily\noexpand\scriptsize,text=\c] at (axis cs:\v,\y+.1) {\v};}\x}
+\end{axis}
+\end{tikzpicture}

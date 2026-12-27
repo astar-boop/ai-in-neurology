@@ -1,0 +1,9 @@
+% Original figure. Values: Tak D et al, NEJM AI 2025, text and Fig. 3 (AUROC for 1-year event-free survival).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=125mm,height=58mm,ybar,ymin=.4,ymax=1,ytick={.4,.5,...,1},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill},ylabel={AUC},symbolic x coords={a,b,c,d},xtick=data,xticklabels={{LGG, Boston},{LGG, CBTN},{LGG, RadART},{HGG, Boston}},enlarge x limits=.16,axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={bookgray!20},/pgf/bar width=7mm,bar shift auto,nodes near coords,every node near coord/.append style={font=\sffamily\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2,/pgf/number format/fixed zerofill},legend style={at={(.5,-.18)},anchor=north,legend columns=3,draw=none,/tikz/every even column/.append style={column sep=5mm}},legend image code/.code={\fill[#1,draw=none] (0,-.8mm) rectangle (2.6mm,1.6mm);}]
+  \addplot[fill=bookgray!55,draw=none] coordinates {(a,.58) (b,.49) (c,.44) (d,.63)}; \addlegendentry{last scan only}
+  \addplot[fill=bookteal!70,draw=none] coordinates {(a,.77) (b,.53) (c,.72) (d,.83)}; \addlegendentry{whole series}
+  \addplot[fill=bookblue,draw=none] coordinates {(a,.83) (b,.75) (c,.84) (d,.89)}; \addlegendentry{series, after learning the order}
+  \draw[bookred,densely dashed] ({rel axis cs:0,0}|-{axis cs:a,.5}) -- ({rel axis cs:1,0}|-{axis cs:a,.5}) node[anchor=west,font=\sffamily\scriptsize] {chance};
+\end{axis}
+\end{tikzpicture}

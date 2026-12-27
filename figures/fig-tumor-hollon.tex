@@ -1,0 +1,8 @@
+% Original figure. Values: Hollon 2020: 278 patients, 17 pathologist errors (all correct by CNN), 14 CNN errors (all correct by pathologists); 278-17-14 = 247 both right.
+\begin{tikzpicture}[font=\sffamily\footnotesize,x=3.1mm,y=3.1mm]
+  \foreach \i in {0,...,277}{
+    \pgfmathtruncatemacro{\cc}{mod(\i,35)}\pgfmathtruncatemacro{\rr}{int(\i/35)}
+    \ifnum\i<247 \def\kk{bookgray!35}\else\ifnum\i<264 \def\kk{bookblue}\else\def\kk{bookamber}\fi\fi
+    \fill[\kk] (\cc,-\rr) rectangle ++(.84,.84);}
+  \node[anchor=north west,align=left] at (-.3,-8) {\textcolor{bookgray!45}{\rule{2.4mm}{2.4mm}} both right (247)\qquad\textcolor{bookblue}{\rule{2.4mm}{2.4mm}} only the network right (17)\qquad\textcolor{bookamber}{\rule{2.4mm}{2.4mm}} only the pathologist right (14)};
+\end{tikzpicture}
