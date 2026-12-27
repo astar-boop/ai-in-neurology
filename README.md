@@ -6,6 +6,10 @@ A continuously updated book on what artificial intelligence can and cannot yet d
 
 The book is written for education. It does not replace clinical judgment.
 
+## Contribute
+
+Corrections, missing studies, and expert readers for single chapters are welcome. You do not need to know Git or LaTeX. See [how to contribute](CONTRIBUTING.md).
+
 ## License
 
 Text and original figures: [CC BY-NC 4.0](LICENSE.md). Figures reproduced from other works keep their own license, listed in `docs/figure-licenses.csv`.
