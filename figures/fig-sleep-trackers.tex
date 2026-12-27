@@ -1,0 +1,11 @@
+% Original figure. Values: Lee T et al, JMIR Mhealth Uhealth 2023, Table 2 (overall Cohen kappa, 4 stages).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=92mm,height=84mm,xmin=0,xmax=.65,ymin=.4,ymax=11.7,xlabel={Cohen's κ, four sleep stages},ytick=\empty,axis y line=left,y axis line style={draw=bookgray!60},axis x line*=bottom,clip=false,
+  xtick={0,.2,.4,.6},xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill}]
+  \fill[bookgray!12] (axis cs:.4,.4) rectangle (axis cs:.6,11.7);
+  \node[font=\sffamily\scriptsize,text=bookgray,anchor=south] at (axis cs:.5,11.7) {moderate agreement};
+  \foreach \y/\n/\k/\v/\c in {11/{SleepRoutine (67)}/.5565/0.56/bookred,10/{Amazon Halo Rise (28)}/.4807/0.48/bookamber,9/{Fitbit Sense 2 (26)}/.4185/0.42/bookblue,8/{Galaxy Watch 5 (22)}/.4177/0.42/bookblue,7/{Google Pixel Watch (30)}/.4044/0.40/bookblue,6/{Oura Ring 3 (53)}/.3492/0.35/bookblue,5/{Apple Watch 8 (26)}/.2976/0.30/bookblue,4/{Withings Sleep Mat (75)}/.2455/0.25/bookamber,3/{SleepScore (38)}/.2065/0.21/bookred,2/{Pillow (74)}/.0741/0.07/bookred,1/{Google Nest Hub 2 (33)}/.0644/0.06/bookamber}{
+    \edef\x{\noexpand\fill[\c!85] (axis cs:0,\y-.3) rectangle (axis cs:\k,\y+.3);\noexpand\node[anchor=east] at (axis cs:-.008,\y) {\n};\noexpand\node[anchor=west,font=\noexpand\sffamily\noexpand\scriptsize] at (axis cs:\k,\y) {\v};}\x}
+  \node[anchor=west,align=left] at (axis cs:.68,6) {\textcolor{bookblue}{\rule{2.4mm}{2.4mm}} worn on the body\\[2pt]\textcolor{bookamber}{\rule{2.4mm}{2.4mm}} near or under the bed\\[2pt]\textcolor{bookred}{\rule{2.4mm}{2.4mm}} phone app};
+\end{axis}
+\end{tikzpicture}

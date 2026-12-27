@@ -1,0 +1,11 @@
+% Original figure. Values: Pepin et al, Lancet Reg Health Eur 2026 (medians, days).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=105mm,height=44mm,xmin=0,xmax=135,ymin=.4,ymax=2.7,ytick=\empty,axis y line=none,axis x line*=bottom,xlabel={Days since randomization (median)},xtick={0,30,60,90,120},xmajorgrids,grid style={bookgray!20},clip=false]
+  \draw[bookgray!60,line width=1.6pt] (axis cs:15,2) -- (axis cs:106,2); \draw[bookgray!60,line width=1.6pt] (axis cs:50,1) -- (axis cs:124,1);
+  \addplot[only marks,mark=*,mark size=3pt,bookblue] coordinates {(15,2) (50,1)};
+  \addplot[only marks,mark=square*,mark size=2.8pt,bookamber] coordinates {(106,2) (124,1)};
+  \node[anchor=south] at (axis cs:15,2.1) {\textbf{15}}; \node[anchor=south] at (axis cs:106,2.1) {\textbf{106}}; \node[anchor=south] at (axis cs:50,1.1) {\textbf{50}}; \node[anchor=south] at (axis cs:124,1.1) {\textbf{124}};
+  \node[anchor=east] at (axis cs:-3,2) {Diagnosis}; \node[anchor=east] at (axis cs:-3,1) {Start of treatment};
+  \node[anchor=south west] at (axis cs:0,2.75) {\textcolor{bookblue}{\ding{108}} Jaw movements at home\quad\textcolor{bookamber}{\ding{110}} Polysomnography};
+\end{axis}
+\end{tikzpicture}

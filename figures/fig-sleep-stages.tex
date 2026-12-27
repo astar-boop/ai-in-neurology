@@ -1,0 +1,12 @@
+% Original figure. Values: Lee YJ et al, J Clin Sleep Med 2022 (kappa by stage); Perslev et al, NPJ Digit Med 2021, Table 2 (weighted mean F1).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\pgfplotsset{stages/.style={ybar,width=74mm,height=56mm,ymin=0,ymax=1,ytick={0,.2,.4,.6,.8,1},yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=1},
+  symbolic x coords={W,N1,N2,N3,R},xtick=data,enlarge x limits=.15,axis lines*=left,ymajorgrids,grid style={bookgray!20},bar width=8mm,xtick style={draw=none},
+  nodes near coords,nodes near coords style={font=\sffamily\scriptsize,/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=2},title style={font=\sffamily\bfseries\footnotesize}}}
+\begin{axis}[name=a,stages,title={A. Between human scorers},ylabel={Cohen's κ}]
+  \addplot[fill=bookamber!80,draw=none] coordinates {(W,.70) (N1,.24) (N2,.57) (N3,.57) (R,.69)};
+\end{axis}
+\begin{axis}[at={(a.outer east)},anchor=outer west,xshift=3mm,stages,title={B. U-Sleep against human scoring},ylabel={F1 score}]
+  \addplot[fill=bookblue!85,draw=none] coordinates {(W,.91) (N1,.53) (N2,.86) (N3,.77) (R,.90)};
+\end{axis}
+\end{tikzpicture}

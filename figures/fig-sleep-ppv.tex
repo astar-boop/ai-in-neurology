@@ -1,0 +1,9 @@
+% Original figure. Values: Zhou et al, NPJ Digit Med 2025, Tables 2 and 3 and text (PPV; PPV adjusted for a prevalence of 1.5%).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=100mm,height=84mm,xmin=0,xmax=100,ymin=.4,ymax=8.9,ytick=\empty,axis y line=none,axis x line*=bottom,xlabel={Flagged people who really have RBD (positive predictive value, \%)},xtick={0,20,...,100},xmajorgrids,grid style={bookgray!20},clip=false]
+  \foreach \y/\n/\a/\b in {8/{Oxford}/3.4/86.6,7/{Hong Kong}/8.9/92.5,6/{Mount Sinai}/5.4/72.4,5/{Innsbruck}/3.8/42.9,4/{Oxford, with RBD symptoms}/20.9/97.9,3/{Hong Kong, with RBD symptoms}/33.4/98.6,2/{Innsbruck, with RBD symptoms}/6.3/56.0,1/{Hong Kong, reduced sense of smell}/41.5/98.9}{
+    \edef\x{\noexpand\draw[bookgray!45,line width=1.4pt] (axis cs:\a,\y) -- (axis cs:\b,\y);\noexpand\fill[bookblue] (axis cs:\b,\y) circle[radius=2.6pt];\noexpand\draw[bookred,line width=1.2pt,fill=white] (axis cs:\a,\y) circle[radius=2.6pt];\noexpand\node[anchor=east] at (axis cs:-3,\y) {\n};\noexpand\node[anchor=south,font=\noexpand\sffamily\noexpand\scriptsize,text=bookred] at (axis cs:\a,\y+.1) {\a};\noexpand\node[anchor=south,font=\noexpand\sffamily\noexpand\scriptsize,text=bookblue] at (axis cs:\b,\y+.1) {\b};}\x}
+  \draw[bookgray!50,densely dotted] (axis cs:-62,4.6) -- (axis cs:100,4.6);
+  \node[anchor=south west] at (axis cs:-2,8.95) {\textcolor{bookred}{\ding{109}} general population (1.5\%)\quad\textcolor{bookblue}{\ding{108}} study cohort};
+\end{axis}
+\end{tikzpicture}

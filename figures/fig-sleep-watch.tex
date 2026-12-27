@@ -1,0 +1,12 @@
+% Original figure. Values: Apple, Sleep Apnea Notifications on Apple Watch, September 2024, Table 3; FDA DEN230041, results by severity (399 subjects with the same severity on both PSG nights).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[ybar,width=135mm,height=62mm,ymin=0,ymax=110,ytick={0,20,...,100},ylabel={People flagged (\%)},axis lines*=left,ymajorgrids,grid style={bookgray!20},clip=false,
+  xmin=.4,xmax=4.6,xtick={1,2,3,4},xticklabels={No apnea,Mild,Moderate,Severe},xticklabel style={yshift=-4mm,font=\sffamily\footnotesize\bfseries},xtick style={draw=none},bar width=11mm,
+  legend style={at={(.02,.98)},anchor=north west,draw=none,fill=none,legend columns=1,cells={anchor=west}},legend image code/.code={\fill[#1] (0,-1mm) rectangle (2.4mm,1.4mm);}]
+  \addplot[fill=bookblue!85,draw=none] coordinates {(1,0) (2,9.0) (3,43.4) (4,89.1)};
+  \addplot[fill=bookamber!85,draw=none] coordinates {(1,0) (2,9.3) (3,65.9) (4,96.4)};
+  \legend{Apple Watch,Galaxy Watch}
+  \foreach \x/\a/\b/\p/\q in {1/{0/543}/{0/89}/0/0,2/{31/346}/{10/108}/9.0/9.3,3/{89/205}/{60/91}/43.4/65.9,4/{164/184}/{107/111}/89.1/96.4}{
+    \edef\x{\noexpand\node[anchor=south,font=\noexpand\sffamily\noexpand\scriptsize,xshift=-6.5mm] at (axis cs:\x,\p) {\p\noexpand\%};\noexpand\node[anchor=south,font=\noexpand\sffamily\noexpand\scriptsize,xshift=6.5mm] at (axis cs:\x,\q) {\q\noexpand\%};\noexpand\node[anchor=north,font=\noexpand\sffamily\noexpand\scriptsize,text=bookgray,xshift=-6.5mm] at (axis cs:\x,-1) {\a};\noexpand\node[anchor=north,font=\noexpand\sffamily\noexpand\scriptsize,text=bookgray,xshift=6.5mm] at (axis cs:\x,-1) {\b};}\x}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Original figure. Values: Ye et al, JAMA Netw Open 2020 (mean and SE of the brain age index).
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{axis}[width=112mm,height=58mm,ymin=-1.5,ymax=6,xmin=.5,xmax=5.5,ylabel={Brain age index (years)},axis lines*=left,xtick={1,2,3,4,5},xtick style={draw=none},xticklabel style={align=center},
+  xticklabels={Healthy,No dementia,Symptoms\\only,MCI,Dementia},ymajorgrids,grid style={bookgray!20},ytick={-1,0,...,6},clip=false]
+  \draw[bookgray,densely dashed] (axis cs:.5,0) -- (axis cs:5.5,0);
+  \addplot[only marks,mark=square*,mark size=2.6pt,bookblue,error bars/.cd,y dir=both,y explicit,error bar style={line width=.9pt}] coordinates {(1,-.06) +- (0,.45) (2,.20) +- (0,.42) (3,.58) +- (0,.41) (4,1.65) +- (0,1.20) (5,4.18) +- (0,1.02)};
+  \foreach \x/\y/\v in {1/.32/−0.06,2/.20/0.20,3/.58/0.58,4/1.65/1.65,5/4.18/4.18}{\edef\x{\noexpand\node[anchor=west,xshift=1.5mm,font=\noexpand\sffamily\noexpand\scriptsize] at (axis cs:\x,\y) {\v};}\x}
+\end{axis}
+\end{tikzpicture}
