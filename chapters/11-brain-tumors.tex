@@ -142,6 +142,10 @@ How much of the gain belongs to the map? The controls were historical, the patie
 
 The most ordinary use of software in radiotherapy is less dramatic. In 100 glioblastomas, correcting an automatic outline of the postoperative target took 5.9 minutes, against 12.3 for drawing it by hand, and the resulting treatment plans were equivalent~\cite{poel2026evaluation}.
 
+Could some patients do without the contrast agent? Gadolinium is best avoided in some people with kidney failure, and less of it is welcome in children who are scanned again and again. Ruffle \etal{} asked 11 radiologists to predict, from the sequences acquired before the injection, whether a brain tumor would take up contrast. Each read 100 cases alone and then, up to two weeks later, read them again with the outline drawn by a network trained on 9,980 examinations~\cite{ruffle2026bidirectional}. With help, balanced accuracy, which weighs sensitivity and specificity equally, rose from 0.698 to 0.743, and the time per case fell from 45.6 to 30.6 seconds. The network alone reached 0.824, better than the radiologists with or without it. Its sensitivity was 92.0\%, so it would still have missed about one enhancing tumor in twelve.
+
+The authors also reversed the roles and gave the radiologist's answer to the network, which went from 0.824 to 0.842. That figure counts, for each reading, the best of five repeated runs. With a majority vote the gain was 0.011 instead of 0.018~\cite{ruffle2026bidirectional}. The radiologists were most useful when they made the network doubt. Whenever it was wrong, its own confidence had been at the maximum, and their input lowered it. The authors acknowledge a weakness in the design: everyone read without help first, so part of the gain may come from having seen the cases before. The study did not test whether contrast can safely be left out, and no patient's care depended on the answer.
+
 \section{Is it growing?}
 
 \subsection{Measuring}

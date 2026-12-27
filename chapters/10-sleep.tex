@@ -66,6 +66,10 @@ The same article shows whom the model serves less well. In one external cohort t
 
 Watson \etal{} validated a commercial program that works from the PPG signal of a finger sensor, in 225 people at risk who had PSG on the same night~\cite{watson2026validation}. It classified sleep apnea with a sensitivity of 90.9\% (\CI{} 86.3–95.4) and a specificity of 72.3\% (62.5–81.9). A meta-analysis of 38 studies of AI on wearable devices reached similar averages, 0.938 and 0.752, and its authors consider the performance not yet good enough for routine use without a conventional test~\cite{abdalrazaq2024detection}. Used in this way, a home test with a high sensitivity is good for excluding the disease in a person likely to have it. A positive result leaves more to be done.
 
+When there is little or no signal to read, and the model has only what the clinic already knows, the advantage of machine learning is hard to find. Xiao \etal{} reviewed 30 studies of models that screen for obstructive sleep apnea or grade its severity. The variables used most often were body mass index, age, and sex~\cite{xiao2026comparative}. On validation data, traditional regression and machine learning reached pooled AUCs of 0.86 and 0.86 for an AHI of 5 or more, 0.84 and 0.86 for 15 or more, and 0.79 and 0.83 for 30 or more. None of the differences was significant, which, as the authors note, does not prove that the two are equivalent.
+
+All 30 studies were at high risk of bias. Only two had tested a model on patients from another institution, and 23 did not report whether the predicted risks matched the observed ones~\cite{xiao2026comparative}. The authors think that machine learning may show more of its value on continuous signals, which is what OxiNet reads, than on a short list of clinical variables.
+
 \section{The watch that notifies}
 
 In 2024 the US Food and Drug Administration (FDA) authorized two smartwatch functions that look for sleep apnea in people who have never been diagnosed. They are sold without a prescription, and they embody opposite choices.
