@@ -1,7 +1,6 @@
 # Artificial Intelligence in Neurology
 
-A continuously updated book on what artificial intelligence can and cannot yet do in neurology, by Cosimo Guerra.
-
+A continuously updated book on what artificial intelligence can and cannot yet do in neurology.
 **[Read the book (PDF)](AI-in-Neurology.pdf)**. Version of December 2026.
 
 The book is written for education. It does not replace clinical judgment.
